@@ -1,0 +1,654 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<classpath>
+	<classpathentry output="bin/client" kind="src" path="src/client/java">
+		<attributes>
+			<attribute name="gradle_scope" value="client"/>
+			<attribute name="gradle_used_by_scope" value="client"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry output="bin/client" kind="src" path="src/client/resources">
+		<attributes>
+			<attribute name="gradle_scope" value="client"/>
+			<attribute name="gradle_used_by_scope" value="client"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry kind="output" path="bin/default"/>
+	<classpathentry output="bin/main" kind="src" path="src/main/java">
+		<attributes>
+			<attribute name="gradle_scope" value="main"/>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry output="bin/main" kind="src" path="src/main/resources">
+		<attributes>
+			<attribute name="gradle_scope" value="main"/>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry kind="con" path="org.eclipse.jdt.launching.JRE_CONTAINER/org.eclipse.jdt.internal.debug.ui.launcher.StandardVMType/JavaSE-17/"/>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.jetbrains/annotations/24.1.0/d90a405211798b013b8ee3d54f70edc0913a28b0/annotations-24.1.0-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.jetbrains/annotations/24.1.0/7af6a669488450c4a07c2c3254e2151df42d7d04/annotations-24.1.0.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value=""/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/io.github.spair/imgui-java-binding/1.86.11/3bcaff53ff4f2e1b27d392b285c8070b463399af/imgui-java-binding-1.86.11-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/io.github.spair/imgui-java-binding/1.86.11/9f6655bb12d271cb8c63e4394aa697ded1eae48/imgui-java-binding-1.86.11.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/io.github.spair/imgui-java-lwjgl3/1.86.11/9ecbb94adb9e6a65269fa26e674a7f3063db8c04/imgui-java-lwjgl3-1.86.11-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/io.github.spair/imgui-java-lwjgl3/1.86.11/7f6657336844bd5a5321ca4987ff1e5476df5aeb/imgui-java-lwjgl3-1.86.11.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/io.github.spair/imgui-java-natives-linux/1.86.11/e7a0f3298c2cce8d385c5e03e0e808cc6bcbc672/imgui-java-natives-linux-1.86.11-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/io.github.spair/imgui-java-natives-linux/1.86.11/cf0cf7318612310bab849720f7fc1913389dbcb2/imgui-java-natives-linux-1.86.11.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/io.github.spair/imgui-java-natives-macos/1.86.11/de5a645a0adae3200fb0fdafbf8a2f8b15c87ed3/imgui-java-natives-macos-1.86.11-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/io.github.spair/imgui-java-natives-macos/1.86.11/ae3a1fe0709d14848aae190d26357de899fffc0c/imgui-java-natives-macos-1.86.11.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/io.github.spair/imgui-java-natives-windows/1.86.11/b4391e98ebab0f8aef4d50a41230bc0f9780ed10/imgui-java-natives-windows-1.86.11-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/io.github.spair/imgui-java-natives-windows/1.86.11/7ad16055af581b5029f3938b0a91f98db7194249/imgui-java-natives-windows-1.86.11.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm/9.6/d55087ece3c6a82ef0d6acb9d853886d7af9445d/asm-9.6-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm/9.6/aa205cf0a06dbd8e04ece91c0b37c3f5d567546a/asm-9.6.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-analysis/9.6/2a0c33a19c1b594fee4eb539e3cd51eb3dd80903/asm-analysis-9.6-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-analysis/9.6/9ce6c7b174bd997fc2552dff47964546bd7a5ec3/asm-analysis-9.6.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-commons/9.6/446c8ca5fffad2e50b5a7ab4c25fc901c7f38ab9/asm-commons-9.6-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-commons/9.6/f1a9e5508eff490744144565c47326c8648be309/asm-commons-9.6.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-tree/9.6/ea2ff719db7976655f5c95469a98eac7671a119/asm-tree-9.6-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-tree/9.6/c0cdda9d211e965d2a4448aa3fd86110f2f8c2de/asm-tree-9.6.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-util/9.6/7113c3476982c7b982f16b45d24dd86e2ffca46a/asm-util-9.6-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-util/9.6/f77caf84eb93786a749b2baa40865b9613e3eaee/asm-util-9.6.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.12.5+mixin.0.8.5/b21bd3ad751fc2dc4c96ac0e4af050e29070cd04/sponge-mixin-0.12.5+mixin.0.8.5-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.12.5+mixin.0.8.5/8d31fb97c3e0cd7c8dad3441851c523bcfae6d8e/sponge-mixin-0.12.5+mixin.0.8.5.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/io.github.llamalad7/mixinextras-fabric/0.3.5/86a7826b6f561dab8643e92a6b62a513da9fba60/mixinextras-fabric-0.3.5-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/io.github.llamalad7/mixinextras-fabric/0.3.5/3b577be20ea942610b3045e4f0cd909fa415a9d3/mixinextras-fabric-0.3.5.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/net.fabricmc/yarn/1.20.4+build.3/dc98a20b62abb3ccf6599ce402f781daa14c1f7f/yarn-1.20.4+build.3-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/net.fabricmc/yarn/1.20.4+build.3/662b58825e22ee403c10a0c03b9c6de725ef8127/yarn-1.20.4+build.3-constants.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value=""/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.5/3f1cb4e68f4534861b2f2bb4f5541968e73955c3/oshi-core-6.4.5-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.5/943ba26de047eb6b28fff47f5ee939a34eb5fc8e/oshi-core-6.4.5.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/com.google.code.gson/gson/2.10.1/982a90132e942f302e6fe79d6e78c4bc2e998569/gson-2.10.1-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/com.google.code.gson/gson/2.10.1/b3add478d4382b78ea20b1671390a858002feb6c/gson-2.10.1.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/com.google.guava/failureaccess/1.0.1/1d064e61aad6c51cc77f9b59dc2cccc78e792f5a/failureaccess-1.0.1-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/com.google.guava/failureaccess/1.0.1/1dcf1de382a0bf95a3d8b0849546c88bac1292c9/failureaccess-1.0.1.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/com.google.guava/guava/32.1.2-jre/e1911d4544f426600132fbd450a7ccab8a3ce8dc/guava-32.1.2-jre-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/com.google.guava/guava/32.1.2-jre/5e64ec7e056456bef3a4bc4c6fdaef71e8ab6318/guava-32.1.2-jre.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/com.ibm.icu/icu4j/73.2/824467d920134624effab17374434d00fe7b3b40/icu4j-73.2-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/com.ibm.icu/icu4j/73.2/61ad4ef7f9131fcf6d25c34b817f90d6da06c9e9/icu4j-73.2.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/com.mojang/authlib/6.0.52/6b1d9a3d56ceb24a74a1938464265a5d0e412edc/authlib-6.0.52-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/com.mojang/authlib/6.0.52/65085e2eb921c4a3ebdde3d248637f1776e6d80d/authlib-6.0.52.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/com.mojang/blocklist/1.0.10/ef44852fa1707a833bfa8e8518659ab18f368d25/blocklist-1.0.10-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/com.mojang/blocklist/1.0.10/5c685c5ffa94c4cd39496c7184c1d122e515ecef/blocklist-1.0.10.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/com.mojang/brigadier/1.2.9/b81375eb6ee3fccbda1841a5620a61798655beb/brigadier-1.2.9-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/com.mojang/brigadier/1.2.9/73e324f2ee541493a5179abf367237faa782ed21/brigadier-1.2.9.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/com.mojang/datafixerupper/6.0.8/fd70844ad56424d4d5004c415b47d97313dd723d/datafixerupper-6.0.8-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/com.mojang/datafixerupper/6.0.8/3ba4a30557a9b057760af4011f909ba619fc5125/datafixerupper-6.0.8.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/com.mojang/logging/1.1.1/9e1dd652bab1d082df57ceb5a7ad96cdaea61808/logging-1.1.1-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/com.mojang/logging/1.1.1/832b8e6674a9b325a5175a3a6267dfaf34c85139/logging-1.1.1.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/com.mojang/patchy/2.2.10/da05971b07cbb379d002cf7eaec6a2048211fefc/patchy-2.2.10.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/com.mojang/text2speech/1.17.9/1898fbfd00a552b7f9a3cc0438623845a91e74ed/text2speech-1.17.9-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/com.mojang/text2speech/1.17.9/3cad216e3a7f0c19b4b394388bc9ffc446f13b14/text2speech-1.17.9.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/commons-codec/commons-codec/1.16.0/57c67a979689051a455570196d0f48134db9909e/commons-codec-1.16.0-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/commons-codec/commons-codec/1.16.0/4e3eb3d79888d76b54e28b350915b5dc3919c9de/commons-codec-1.16.0.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/commons-io/commons-io/2.13.0/59459135ff61c3ce83dc2cd3bc120c8bbefb1f48/commons-io-2.13.0-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/commons-io/commons-io/2.13.0/8bb2bc9b4df17e2411533a0708a69f983bf5e83b/commons-io-2.13.0.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/commons-logging/commons-logging/1.2/ecf26c7507d67782a3bbd148d170b31dfad001aa/commons-logging-1.2-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/commons-logging/commons-logging/1.2/4bfc12adfe4842bf07b657f0369c4cb522955686/commons-logging-1.2.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/io.netty/netty-buffer/4.1.97.Final/5d2c3a0c097b4fd07fe87c35ad6ad125a683cf05/netty-buffer-4.1.97.Final-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/io.netty/netty-buffer/4.1.97.Final/f8f3d8644afa5e6e1a40a3a6aeb9d9aa970ecb4f/netty-buffer-4.1.97.Final.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec/4.1.97.Final/ec4abd65dbbb57b39e4e7ca40d8883e052038862/netty-codec-4.1.97.Final-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec/4.1.97.Final/384ba4d75670befbedb45c4d3b497a93639c206d/netty-codec-4.1.97.Final.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/io.netty/netty-common/4.1.97.Final/6602f651718b461cd2d17244d95cc87d58c3169a/netty-common-4.1.97.Final-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/io.netty/netty-common/4.1.97.Final/7cceacaf11df8dc63f23d0fb58e9d4640fc88404/netty-common-4.1.97.Final.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/io.netty/netty-handler/4.1.97.Final/badecb27f6b39814c8932d2ba8d5c3ce2a8dffe/netty-handler-4.1.97.Final-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/io.netty/netty-handler/4.1.97.Final/abb86c6906bf512bf2b797a41cd7d2e8d3cd7c36/netty-handler-4.1.97.Final.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/io.netty/netty-resolver/4.1.97.Final/79dbdd5bddcb4f901c18337b367db354df56fca1/netty-resolver-4.1.97.Final-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/io.netty/netty-resolver/4.1.97.Final/cec8348108dc76c47cf87c669d514be52c922144/netty-resolver-4.1.97.Final.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-classes-epoll/4.1.97.Final/c4c9f444bc376a359b3159d45947ffc510d77d38/netty-transport-classes-epoll-4.1.97.Final-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-classes-epoll/4.1.97.Final/795da37ded759e862457a82d9d92c4d39ce8ecee/netty-transport-classes-epoll-4.1.97.Final.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.97.Final/88dc2589ab3fdf0199ec0bd1b7c094ae9bab31fb/netty-transport-native-epoll-4.1.97.Final-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.97.Final/5514744c588190ffda076b35a9b8c9f24946a960/netty-transport-native-epoll-4.1.97.Final-linux-aarch_64.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.97.Final/88dc2589ab3fdf0199ec0bd1b7c094ae9bab31fb/netty-transport-native-epoll-4.1.97.Final-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.97.Final/54188f271e388e7f313aea995e82f58ce2cdb809/netty-transport-native-epoll-4.1.97.Final-linux-x86_64.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-unix-common/4.1.97.Final/d9bcfe2c9bc55a77973fc4bb7e4d6c1a298ac9e9/netty-transport-native-unix-common-4.1.97.Final-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-unix-common/4.1.97.Final/d469d84265ab70095b01b40886cabdd433b6e664/netty-transport-native-unix-common-4.1.97.Final.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport/4.1.97.Final/80452a42374b6c4e1a3596ce09f337b4ff4f4efb/netty-transport-4.1.97.Final-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport/4.1.97.Final/f37380d23c9bb079bc702910833b2fd532c9abd0/netty-transport-4.1.97.Final.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/it.unimi.dsi/fastutil/8.5.12/a57be04c180ac69159c5dc2e9902deebc25780bd/fastutil-8.5.12-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/it.unimi.dsi/fastutil/8.5.12/c24946d46824bd528054bface3231d2ecb7e95e8/fastutil-8.5.12.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna-platform/5.13.0/e5e195977f4aad007d418a33401c43d1ae929134/jna-platform-5.13.0-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna-platform/5.13.0/88e9a306715e9379f3122415ef4ae759a352640d/jna-platform-5.13.0.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.13.0/e55ddc56d092866b6d59822f825c253960a6e504/jna-5.13.0-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.13.0/1200e7ebeedbe0d10062093f32925a912020e747/jna-5.13.0.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/net.sf.jopt-simple/jopt-simple/5.0.4/950831646d014c9162999019a3cb17d5fc01ac0d/jopt-simple-5.0.4-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/net.sf.jopt-simple/jopt-simple/5.0.4/4fdac2fbe92dfad86aa6e9301736f6b4342a3f5c/jopt-simple-5.0.4.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-compress/1.22/d73e9ed4b8f7b8ef3ba68f1064154e281d22f1b2/commons-compress-1.22-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-compress/1.22/691a8b4e6cf4248c3bc72c8b719337d5cb7359fa/commons-compress-1.22.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-lang3/3.13.0/c035e3c80a649b8a1b2e533ff69317304accb247/commons-lang3-3.13.0-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-lang3/3.13.0/b7263237aa89c1f99b327197c41d0669707a462e/commons-lang3-3.13.0.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpclient/4.5.13/9654e91a61d7662c36be6710ef8e720c0e3f9807/httpclient-4.5.13-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpclient/4.5.13/e5f6cae5ca7ecaac1ec2827a9e2d65ae2869cada/httpclient-4.5.13.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpcore/4.4.16/229e4c0eae80465381ae02adf61bca5558360777/httpcore-4.4.16-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpcore/4.4.16/51cf043c87253c9f58b539c9f7e44c8894223850/httpcore-4.4.16.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-api/2.19.0/e50c05b05437e7f5fc11609b8366a5e151f74461/log4j-api-2.19.0-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-api/2.19.0/ea1b37f38c327596b216542bc636cfdc0b8036fa/log4j-api-2.19.0.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-core/2.19.0/b01fda4bda99fce653352ebe79897e43dee2e67f/log4j-core-2.19.0-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-core/2.19.0/3b6eeb4de4c49c0fe38a4ee27188ff5fee44d0bb/log4j-core-2.19.0.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-slf4j2-impl/2.19.0/628978b55e7195966a111841796d17ae048bce62/log4j-slf4j2-impl-2.19.0-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-slf4j2-impl/2.19.0/5c04bfdd63ce9dceb2e284b81e96b6a70010ee10/log4j-slf4j2-impl-2.19.0.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.joml/joml/1.10.5/c1f2266a7d0386d7643879ed1b93f51d29126180/joml-1.10.5-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.joml/joml/1.10.5/22566d58af70ad3d72308bab63b8339906deb649/joml-1.10.5.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.2/bdd2ae91adb35fd7809b7ecf2d677546b26fe4f/lwjgl-glfw-3.3.2-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.2/757920418805fb90bfebb3d46b1d9e7669fca2eb/lwjgl-glfw-3.3.2.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.2/1d953086a319cfb09d0703e50011849a95ab2277/lwjgl-jemalloc-3.3.2-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.2/877e17e39ebcd58a9c956dc3b5b777813de0873a/lwjgl-jemalloc-3.3.2.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.2/534195bc70b8ff83c270c1d618cdafe76e9be2c4/lwjgl-openal-3.3.2-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.2/ae5357ed6d934546d3533993ea84c0cfb75eed95/lwjgl-openal-3.3.2.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.2/1301ff0d9814ac96d7020f5912d5f0f72c039fca/lwjgl-opengl-3.3.2-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.2/ee8e95be0b438602038bc1f02dc5e3d011b1b216/lwjgl-opengl-3.3.2.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.2/dda437f20ae0c920c1c744984b4093889982b994/lwjgl-stb-3.3.2-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.2/a2550795014d622b686e9caac50b14baa87d2c70/lwjgl-stb-3.3.2.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.2/bd33407b8cdbac1161c759656034d283f4708051/lwjgl-tinyfd-3.3.2-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.2/9f65c248dd77934105274fcf8351abb75b34327c/lwjgl-tinyfd-3.3.2.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.2/aff949f8180d6d1e26a47c7a2bca8163f5b987fe/lwjgl-3.3.2-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.2/4421d94af68e35dcaa31737a6fc59136a1e61b94/lwjgl-3.3.2.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.slf4j/slf4j-api/2.0.7/f887f95694cd20d51a062446b6e3d09dd02d98ff/slf4j-api-2.0.7-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.slf4j/slf4j-api/2.0.7/41eb7184ea9d556f23e18b5cb99cad1f8581fc00/slf4j-api-2.0.7.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/minecraftMaven/net/minecraft/minecraft-merged-56a904ae86/1.20.4-net.fabricmc.yarn.1_20_4.1.20.4+build.3-v2/minecraft-merged-56a904ae86-1.20.4-net.fabricmc.yarn.1_20_4.1.20.4+build.3-v2-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/minecraftMaven/net/minecraft/minecraft-merged-56a904ae86/1.20.4-net.fabricmc.yarn.1_20_4.1.20.4+build.3-v2/minecraft-merged-56a904ae86-1.20.4-net.fabricmc.yarn.1_20_4.1.20.4+build.3-v2.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/net.fabricmc/fabric-loader/0.15.9/37609b2ca104665664d17151d6a80a896f24c405/fabric-loader-0.15.9-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/net.fabricmc/fabric-loader/0.15.9/7d128b7a0409b565b32dd1cfd3efbd27cc6fcb0/fabric-loader-0.15.9.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-api/0.96.11+1.20.4/fabric-api-0.96.11+1.20.4-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-api/0.96.11+1.20.4/fabric-api-0.96.11+1.20.4.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-transfer-api-v1/4.0.11+eb30349a4f/fabric-transfer-api-v1-4.0.11+eb30349a4f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-transfer-api-v1/4.0.11+eb30349a4f/fabric-transfer-api-v1-4.0.11+eb30349a4f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-api-lookup-api-v1/1.6.49+82b1bb3e4f/fabric-api-lookup-api-v1-1.6.49+82b1bb3e4f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-api-lookup-api-v1/1.6.49+82b1bb3e4f/fabric-api-lookup-api-v1-1.6.49+82b1bb3e4f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-blockrenderlayer-v1/1.1.46+78d798af4f/fabric-blockrenderlayer-v1-1.1.46+78d798af4f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-blockrenderlayer-v1/1.1.46+78d798af4f/fabric-blockrenderlayer-v1-1.1.46+78d798af4f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-client-tags-api-v1/1.1.7+78d798af4f/fabric-client-tags-api-v1-1.1.7+78d798af4f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-client-tags-api-v1/1.1.7+78d798af4f/fabric-client-tags-api-v1-1.1.7+78d798af4f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-command-api-v1/1.2.41+f71b366f4f/fabric-command-api-v1-1.2.41+f71b366f4f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-command-api-v1/1.2.41+f71b366f4f/fabric-command-api-v1-1.2.41+f71b366f4f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-commands-v0/0.2.58+df3654b34f/fabric-commands-v0-0.2.58+df3654b34f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-commands-v0/0.2.58+df3654b34f/fabric-commands-v0-0.2.58+df3654b34f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-command-api-v2/2.2.20+78d798af4f/fabric-command-api-v2-2.2.20+78d798af4f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-command-api-v2/2.2.20+78d798af4f/fabric-command-api-v2-2.2.20+78d798af4f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-content-registries-v0/5.0.15+78d798af4f/fabric-content-registries-v0-5.0.15+78d798af4f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-content-registries-v0/5.0.15+78d798af4f/fabric-content-registries-v0-5.0.15+78d798af4f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-convention-tags-v1/1.5.10+78d798af4f/fabric-convention-tags-v1-1.5.10+78d798af4f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-convention-tags-v1/1.5.10+78d798af4f/fabric-convention-tags-v1-1.5.10+78d798af4f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-data-attachment-api-v1/1.1.4+b90db5744f/fabric-data-attachment-api-v1-1.1.4+b90db5744f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-data-attachment-api-v1/1.1.4+b90db5744f/fabric-data-attachment-api-v1-1.1.4+b90db5744f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-data-generation-api-v1/13.2.4+5c0133444f/fabric-data-generation-api-v1-13.2.4+5c0133444f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-data-generation-api-v1/13.2.4+5c0133444f/fabric-data-generation-api-v1-13.2.4+5c0133444f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-dimensions-v1/2.1.61+78d798af4f/fabric-dimensions-v1-2.1.61+78d798af4f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-dimensions-v1/2.1.61+78d798af4f/fabric-dimensions-v1-2.1.61+78d798af4f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-entity-events-v1/1.6.1+09fc25014f/fabric-entity-events-v1-1.6.1+09fc25014f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-entity-events-v1/1.6.1+09fc25014f/fabric-entity-events-v1-1.6.1+09fc25014f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-events-interaction-v0/0.7.1+389931eb4f/fabric-events-interaction-v0-0.7.1+389931eb4f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-events-interaction-v0/0.7.1+389931eb4f/fabric-events-interaction-v0-0.7.1+389931eb4f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-gametest-api-v1/1.3.5+85d85a934f/fabric-gametest-api-v1-1.3.5+85d85a934f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-gametest-api-v1/1.3.5+85d85a934f/fabric-gametest-api-v1-1.3.5+85d85a934f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-events-lifecycle-v0/0.2.74+df3654b34f/fabric-events-lifecycle-v0-0.2.74+df3654b34f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-events-lifecycle-v0/0.2.74+df3654b34f/fabric-events-lifecycle-v0-0.2.74+df3654b34f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-item-api-v1/2.2.0+d6f2b0844f/fabric-item-api-v1-2.2.0+d6f2b0844f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-item-api-v1/2.2.0+d6f2b0844f/fabric-item-api-v1-2.2.0+d6f2b0844f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-item-group-api-v1/4.0.26+58f8c0124f/fabric-item-group-api-v1-4.0.26+58f8c0124f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-item-group-api-v1/4.0.26+58f8c0124f/fabric-item-group-api-v1-4.0.26+58f8c0124f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-mining-level-api-v1/2.1.65+78d798af4f/fabric-mining-level-api-v1-2.1.65+78d798af4f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-mining-level-api-v1/2.1.65+78d798af4f/fabric-mining-level-api-v1-2.1.65+78d798af4f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-lifecycle-events-v1/2.3.0+a67ffb5d4f/fabric-lifecycle-events-v1-2.3.0+a67ffb5d4f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-lifecycle-events-v1/2.3.0+a67ffb5d4f/fabric-lifecycle-events-v1-2.3.0+a67ffb5d4f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-loot-api-v2/2.1.9+78d798af4f/fabric-loot-api-v2-2.1.9+78d798af4f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-loot-api-v2/2.1.9+78d798af4f/fabric-loot-api-v2-2.1.9+78d798af4f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-message-api-v1/6.0.5+78d798af4f/fabric-message-api-v1-6.0.5+78d798af4f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-message-api-v1/6.0.5+78d798af4f/fabric-message-api-v1-6.0.5+78d798af4f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-models-v0/0.4.7+9386d8a74f/fabric-models-v0-0.4.7+9386d8a74f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-models-v0/0.4.7+9386d8a74f/fabric-models-v0-0.4.7+9386d8a74f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-model-loading-api-v1/1.0.8+78d798af4f/fabric-model-loading-api-v1-1.0.8+78d798af4f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-model-loading-api-v1/1.0.8+78d798af4f/fabric-model-loading-api-v1-1.0.8+78d798af4f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-recipe-api-v1/2.0.20+78d798af4f/fabric-recipe-api-v1-2.0.20+78d798af4f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-recipe-api-v1/2.0.20+78d798af4f/fabric-recipe-api-v1-2.0.20+78d798af4f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-registry-sync-v0/4.0.19+58f8c0124f/fabric-registry-sync-v0-4.0.19+58f8c0124f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-registry-sync-v0/4.0.19+58f8c0124f/fabric-registry-sync-v0-4.0.19+58f8c0124f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-screen-handler-api-v1/1.3.55+78d798af4f/fabric-screen-handler-api-v1-1.3.55+78d798af4f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-screen-handler-api-v1/1.3.55+78d798af4f/fabric-screen-handler-api-v1-1.3.55+78d798af4f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-containers-v0/0.1.86+df3654b34f/fabric-containers-v0-0.1.86+df3654b34f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-containers-v0/0.1.86+df3654b34f/fabric-containers-v0-0.1.86+df3654b34f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-networking-api-v1/3.1.7+2e5ac5484f/fabric-networking-api-v1-3.1.7+2e5ac5484f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-networking-api-v1/3.1.7+2e5ac5484f/fabric-networking-api-v1-3.1.7+2e5ac5484f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-object-builder-api-v1/13.0.14+080016e44f/fabric-object-builder-api-v1-13.0.14+080016e44f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-object-builder-api-v1/13.0.14+080016e44f/fabric-object-builder-api-v1-13.0.14+080016e44f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-particles-v1/1.1.7+78d798af4f/fabric-particles-v1-1.1.7+78d798af4f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-particles-v1/1.1.7+78d798af4f/fabric-particles-v1-1.1.7+78d798af4f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-renderer-indigo/1.5.4+78d798af4f/fabric-renderer-indigo-1.5.4+78d798af4f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-renderer-indigo/1.5.4+78d798af4f/fabric-renderer-indigo-1.5.4+78d798af4f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-renderer-api-v1/3.2.4+78d798af4f/fabric-renderer-api-v1-3.2.4+78d798af4f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-renderer-api-v1/3.2.4+78d798af4f/fabric-renderer-api-v1-3.2.4+78d798af4f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-rendering-fluids-v1/3.1.1+e761c6694f/fabric-rendering-fluids-v1-3.1.1+e761c6694f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-rendering-fluids-v1/3.1.1+e761c6694f/fabric-rendering-fluids-v1-3.1.1+e761c6694f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-renderer-registries-v1/3.2.53+df3654b34f/fabric-renderer-registries-v1-3.2.53+df3654b34f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-renderer-registries-v1/3.2.53+df3654b34f/fabric-renderer-registries-v1-3.2.53+df3654b34f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-rendering-v0/1.1.56+df3654b34f/fabric-rendering-v0-1.1.56+df3654b34f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-rendering-v0/1.1.56+df3654b34f/fabric-rendering-v0-1.1.56+df3654b34f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-rendering-v1/3.2.0+6fd945a04f/fabric-rendering-v1-3.2.0+6fd945a04f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-rendering-v1/3.2.0+6fd945a04f/fabric-rendering-v1-3.2.0+6fd945a04f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-screen-api-v1/2.0.17+78d798af4f/fabric-screen-api-v1-2.0.17+78d798af4f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-screen-api-v1/2.0.17+78d798af4f/fabric-screen-api-v1-2.0.17+78d798af4f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-api-base/0.4.36+78d798af4f/fabric-api-base-0.4.36+78d798af4f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-api-base/0.4.36+78d798af4f/fabric-api-base-0.4.36+78d798af4f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-biome-api-v1/13.0.16+78d798af4f/fabric-biome-api-v1-13.0.16+78d798af4f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-biome-api-v1/13.0.16+78d798af4f/fabric-biome-api-v1-13.0.16+78d798af4f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-block-api-v1/1.0.16+3e2216cb4f/fabric-block-api-v1-1.0.16+3e2216cb4f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-block-api-v1/1.0.16+3e2216cb4f/fabric-block-api-v1-1.0.16+3e2216cb4f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-rendering-data-attachment-v1/0.3.42+73761d2e4f/fabric-rendering-data-attachment-v1-0.3.42+73761d2e4f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-rendering-data-attachment-v1/0.3.42+73761d2e4f/fabric-rendering-data-attachment-v1-0.3.42+73761d2e4f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-block-view-api-v2/1.0.4+78d798af4f/fabric-block-view-api-v2-1.0.4+78d798af4f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-block-view-api-v2/1.0.4+78d798af4f/fabric-block-view-api-v2-1.0.4+78d798af4f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-crash-report-info-v1/0.2.23+78d798af4f/fabric-crash-report-info-v1-0.2.23+78d798af4f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-crash-report-info-v1/0.2.23+78d798af4f/fabric-crash-report-info-v1-0.2.23+78d798af4f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-game-rule-api-v1/1.0.46+78d798af4f/fabric-game-rule-api-v1-1.0.46+78d798af4f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-game-rule-api-v1/1.0.46+78d798af4f/fabric-game-rule-api-v1-1.0.46+78d798af4f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-keybindings-v0/0.2.39+df3654b34f/fabric-keybindings-v0-0.2.39+df3654b34f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-keybindings-v0/0.2.39+df3654b34f/fabric-keybindings-v0-0.2.39+df3654b34f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-key-binding-api-v1/1.0.41+78d798af4f/fabric-key-binding-api-v1-1.0.41+78d798af4f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-key-binding-api-v1/1.0.41+78d798af4f/fabric-key-binding-api-v1-1.0.41+78d798af4f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-resource-conditions-api-v1/2.3.14+78d798af4f/fabric-resource-conditions-api-v1-2.3.14+78d798af4f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-resource-conditions-api-v1/2.3.14+78d798af4f/fabric-resource-conditions-api-v1-2.3.14+78d798af4f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-resource-loader-v0/0.11.20+df798a894f/fabric-resource-loader-v0-0.11.20+df798a894f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-resource-loader-v0/0.11.20+df798a894f/fabric-resource-loader-v0-0.11.20+df798a894f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-sound-api-v1/1.0.17+78d798af4f/fabric-sound-api-v1-1.0.17+78d798af4f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-sound-api-v1/1.0.17+78d798af4f/fabric-sound-api-v1-1.0.17+78d798af4f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-transitive-access-wideners-v1/5.0.14+78d798af4f/fabric-transitive-access-wideners-v1-5.0.14+78d798af4f-sources.jar" kind="lib" path="/home/fluffery/client/.gradle/loom-cache/remapped_mods/net_fabricmc_yarn_1_20_4_1_20_4_build_3_v2/net/fabricmc/fabric-api/fabric-transitive-access-wideners-v1/5.0.14+78d798af4f/fabric-transitive-access-wideners-v1-5.0.14+78d798af4f.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/net.fabricmc/dev-launch-injector/0.2.1+build.8/da8bef7e6e2f952da707f282bdb46882a0fce5e3/dev-launch-injector-0.2.1+build.8.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/net.minecrell/terminalconsoleappender/1.3.0/2fd4d796402a408af0d26c848e02ec8f91dceae7/terminalconsoleappender-1.3.0-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/net.minecrell/terminalconsoleappender/1.3.0/b562e9bb61235c9520e26282cdee71f8f802d1fc/terminalconsoleappender-1.3.0.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.2/bdd2ae91adb35fd7809b7ecf2d677546b26fe4f/lwjgl-glfw-3.3.2-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.2/766bb0e8e829598b1c8052fd8173c62af741c52/lwjgl-glfw-3.3.2-natives-linux.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.2/1d953086a319cfb09d0703e50011849a95ab2277/lwjgl-jemalloc-3.3.2-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.2/2bc33176cdfabf34a63df154b80914e8f433316b/lwjgl-jemalloc-3.3.2-natives-linux.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.2/534195bc70b8ff83c270c1d618cdafe76e9be2c4/lwjgl-openal-3.3.2-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.2/650981780b8bbfb3ce43657b22ec8e77bfb1f37a/lwjgl-openal-3.3.2-natives-linux.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.2/1301ff0d9814ac96d7020f5912d5f0f72c039fca/lwjgl-opengl-3.3.2-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.2/b8368430ef0d91a5acbc6fbfa47b20c3ec083aec/lwjgl-opengl-3.3.2-natives-linux.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.2/dda437f20ae0c920c1c744984b4093889982b994/lwjgl-stb-3.3.2-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.2/5c987f43b342d722b54970159040af76f1c87403/lwjgl-stb-3.3.2-natives-linux.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.2/bd33407b8cdbac1161c759656034d283f4708051/lwjgl-tinyfd-3.3.2-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.2/5d27fc67172b3fcd8400d61a7cfb75da881f609/lwjgl-tinyfd-3.3.2-natives-linux.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.2/aff949f8180d6d1e26a47c7a2bca8163f5b987fe/lwjgl-3.3.2-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.2/767684973f259d97e7dc66a125eb153986f177e7/lwjgl-3.3.2-natives-linux.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.jline/jline-reader/3.20.0/94a832964241f634f3b4a872e55241678227f28b/jline-reader-3.20.0-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.jline/jline-reader/3.20.0/8f15415b022a25b473e8e16c28ae913186ffb9c4/jline-reader-3.20.0.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry sourcepath="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.jline/jline-terminal/3.20.0/2ca86e8c3a4ba5d6a3cb629afd9180c58076609/jline-terminal-3.20.0-sources.jar" kind="lib" path="/home/fluffery/.gradle/caches/modules-2/files-2.1/org.jline/jline-terminal/3.20.0/d0ddcc708ddf527a3454c941b7b9225cc83a15ff/jline-terminal-3.20.0.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+	<classpathentry kind="lib" path="/home/fluffery/.gradle/caches/fabric-loom/1.20.4/net.fabricmc.yarn.1_20_4.1.20.4+build.3-v2/mappings.jar">
+		<attributes>
+			<attribute name="gradle_used_by_scope" value="main,test"/>
+		</attributes>
+	</classpathentry>
+</classpath>

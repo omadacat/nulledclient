@@ -1,0 +1,25 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "cafe.omada.client.mixin",
+  "compatibilityLevel": "JAVA_17",
+  "mixins": [
+  ],
+  "client": [
+    "ClientConnectionMixin",
+    "ClientPlayerEntityMixin",
+    "ExampleMixin",
+    "InGameHudMixin",
+    "KeyboardMixin",
+    "MinecraftClientMixin",
+    "ScreenMixin",
+    "TelemetryManagerMixin",
+    "WorldRendererMixin",
+    "ClientCommonNetwokHandlerMixin",
+    "LivingEntityMixin",
+    "MixinClientBrandRetriever"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
