@@ -83,6 +83,7 @@ public class ConfigManager {
         try {
             ClientLogger.logger.info("Loading config...");
             Properties properties = new Properties();
+        	// at cafe.omada.client.config.ConfigManager.load(ConfigManager.java:86) ~[client-1.0.jar:?] 
             properties.loadFromXML(new FileInputStream(file));
             processSettings(properties, false);
         } catch (Exception e) {

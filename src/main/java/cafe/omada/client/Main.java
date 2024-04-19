@@ -52,6 +52,9 @@ public class Main implements ModInitializer {
         CONFIG_MANAGER.load();
         ClientLogger.logger.info("Loaded config!");
 
+        /*
+         * 	at cafe.omada.client.Main.onInitialize(Main.java:52) ~[client-1.0.jar:?]
+         */
         // Save configs on shutdown
         ClientLifecycleEvents.CLIENT_STOPPING.register(client -> {
             CONFIG_MANAGER.save();
@@ -64,6 +67,7 @@ public class Main implements ModInitializer {
      *
      * @see cafe.omada.client.mixin.MinecraftClientMixin
      */
+    
     public void postInitialize() {
         EVENT_BUS.register(TPSUtil.INSTANCE);
         ClientLogger.logger.info("Registered TickRateUtil!");

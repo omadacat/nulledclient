@@ -1,10 +1,3 @@
-/*
- * Copyright (c) 2024. Vili and contributors.
- * This source code is subject to the terms of the GNU General Public
- * License, version 3. If a copy of the GPL was not distributed with this
- *  file, You can obtain one at: https://www.gnu.org/licenses/gpl-3.0.txt
- */
-
 package cafe.omada.client.module.modules.Render;
 
 import cafe.omada.client.Main;
@@ -45,18 +38,15 @@ public class Hud extends Module {
         if (mc.getDebugHud().shouldShowDebugHud()) return;
 
         if (watermark.isEnabled()) {
-            event.getContext().drawTextWithShadow(mc.textRenderer, watermarkText.getString() == null ? Main.MOD_NAME : watermarkText.getString(),
-                    6, 6, 0xB2FFA8);
-            int boxColor = (int) (0.5 * 255) << 24; // 50% transparency
-            event.getContext().fill(3, 3, 45 + mc.textRenderer.getWidth(watermarkText.getString()) + 3, 6 + mc.textRenderer.fontHeight + 3, boxColor);
+        	event.getContext().drawTextWithShadow(mc.textRenderer, watermarkText.getString() == null ? Main.MOD_NAME : watermarkText.getString() + " v" + Main.MOD_VERSION,
+                    2, 2, 0xFFFFFF);
         }
-
-
+        
         int screenWidth = mc.getWindow().getScaledWidth();
         if (ticks.isEnabled()) {
-            String tpsInfo = "Ticks per sec: " + TPSUtil.INSTANCE.getTPS();
-            int tpsInfoWidth = mc.textRenderer.getWidth(tpsInfo);
-            event.getContext().drawTextWithShadow(mc.textRenderer, tpsInfo, screenWidth - tpsInfoWidth - 6, 6, 0xB2FFA8);
+           String tpsInfo = "Tick-rate: " + TPSUtil.INSTANCE.getTPS();
+           int tpsInfoWidth = mc.textRenderer.getWidth(tpsInfo);
+           event.getContext().drawTextWithShadow(mc.textRenderer, tpsInfo, screenWidth - tpsInfoWidth - 2, 2, 0xFFFFFF);
         }
 
         if (fps.isEnabled()) {
@@ -65,10 +55,10 @@ public class Hud extends Module {
 
             if (watermark.isEnabled()) x = (int) (watermarkText.getString().length() * 6.5);
 
-            event.getContext().drawTextWithShadow(mc.textRenderer, fps + " fps", x, (int) 6.5, 0xB2FFA8);
+            event.getContext().drawTextWithShadow(mc.textRenderer, fps + " Frame-rate:", x, (int) 6.5, 0xFFFFFF);
         }
 
-        int y = 12;
+        int y = 5;
 
         if (arraylist.isEnabled()) {
             List<cafe.omada.client.module.Module> sortedModules = new ArrayList<>(Main.getInstance().getModuleManager().getEnabledModules());
@@ -76,22 +66,22 @@ public class Hud extends Module {
             for (cafe.omada.client.module.Module module : sortedModules) {
                 if (module.name.equals("Disabler")) {
                     Disabler disablerModule = (Disabler) module;
-                    event.getContext().drawTextWithShadow(mc.textRenderer, module.name + " ", 3, y += 10, 0xB2FFA8);
-                    event.getContext().drawTextWithShadow(mc.textRenderer, disablerModule.currentMode, 3 + mc.textRenderer.getWidth(module.name + " "), y, 0xD3D3D3);
+                    event.getContext().drawTextWithShadow(mc.textRenderer, module.name + " ", 3, y += 10, 0xFFFFFF);
+                    event.getContext().drawTextWithShadow(mc.textRenderer, disablerModule.currentMode, 3 + mc.textRenderer.getWidth(module.name + " "), y, 0xFFFFFF);
                 } else if (module.name.equals("ClientSpoofer")) {
                     ClientSpoofer clientSpoofer = (ClientSpoofer) module;
-                    event.getContext().drawTextWithShadow(mc.textRenderer, module.name + " ", 3, y += 10, 0xB2FFA8);
-                    event.getContext().drawTextWithShadow(mc.textRenderer, clientSpoofer.suffix, 3 + mc.textRenderer.getWidth(module.name + " "), y, 0xD3D3D3);
+                    event.getContext().drawTextWithShadow(mc.textRenderer, module.name + " ", 3, y += 10, 0xFFFFFF);
+                    event.getContext().drawTextWithShadow(mc.textRenderer, clientSpoofer.suffix, 3 + mc.textRenderer.getWidth(module.name + " "), y, 0xFFFFFF);
                 } else if (module.name.equals("VehicleOneHit")) {
                     VehicleOneHit vehicleOneHit = (VehicleOneHit) module;
-                    event.getContext().drawTextWithShadow(mc.textRenderer, module.name + " ", 3, y += 10, 0xB2FFA8);
-                    event.getContext().drawTextWithShadow(mc.textRenderer, vehicleOneHit.suffix, 3 + mc.textRenderer.getWidth(module.name + " "), y, 0xD3D3D3);
+                    event.getContext().drawTextWithShadow(mc.textRenderer, module.name + " ", 3, y += 10, 0xFFFFFF);
+                    event.getContext().drawTextWithShadow(mc.textRenderer, vehicleOneHit.suffix, 3 + mc.textRenderer.getWidth(module.name + " "), y, 0xFFFFFF);
                 } else if (module.name.equals("Integration")) {
                     Integration integrationModule = (Integration) module;
                     event.getContext().drawTextWithShadow(mc.textRenderer, module.name + " ", 3, y += 10, 0xB2FFA8);
-                    event.getContext().drawTextWithShadow(mc.textRenderer, integrationModule.currentMode, 3 + mc.textRenderer.getWidth(module.name + " "), y, 0xD3D3D3);
+                    event.getContext().drawTextWithShadow(mc.textRenderer, " [", integrationModule.currentMode, 3 + mc.textRenderer.getWidth(module.name + "] "), y, 0xFFFFFF);
                 } else {
-                    event.getContext().drawTextWithShadow(mc.textRenderer, module.name, 3, y += 10, 0xB2FFA8);
+                    event.getContext().drawTextWithShadow(mc.textRenderer, module.name, 3, y += 10, 0xFFFFFF);
                 }
             }
         }
