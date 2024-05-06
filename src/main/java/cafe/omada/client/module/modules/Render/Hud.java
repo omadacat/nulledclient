@@ -21,14 +21,14 @@ import java.util.Comparator;
 import java.util.List;
 
 public class Hud extends Module {
-    public final BooleanSetting watermark = new BooleanSetting("Watermark", "Renders watermark.", true);
+    public final BooleanSetting watermark = new BooleanSetting("Watermark", "Renders the Haiku watermark.", true);
     public final StringSetting watermarkText = new StringSetting("Watermark Text", "The text of the watermark.");
-    public final BooleanSetting arraylist = new BooleanSetting("Arraylist", "Renders arraylist.", true);
+    public final BooleanSetting arraylist = new BooleanSetting("Arraylist", "Renders the Haiku arraylist.", true);
     public final BooleanSetting ticks = new BooleanSetting("TPS", "Renders the ticks per second.", true);
     public final BooleanSetting fps = new BooleanSetting("FPS", "Renders the frames per second.", true);
 
     public Hud() {
-        super("Hud", "Renders the hud.", GLFW.GLFW_KEY_UNKNOWN, Category.RENDER);
+        super("Hud", "Renders the Haiku hud.", GLFW.GLFW_KEY_UNKNOWN, Category.RENDER);
         this.addSettings(watermark, watermarkText, arraylist, ticks, fps);
     }
 
@@ -38,80 +38,33 @@ public class Hud extends Module {
         if (mc.getDebugHud().shouldShowDebugHud()) return;
 
         if (watermark.isEnabled()) {
-        	event.getContext().drawTextWithShadow(mc.textRenderer, watermarkText.getString() == null ? Main.MOD_NAME : watermarkText.getString() + " v" + Main.MOD_VERSION,
+            event.getContext().drawTextWithShadow(mc.textRenderer, watermarkText.getString() == null ? Main.MOD_NAME : watermarkText.getString() + " v" + Main.MOD_VERSION,
                     2, 2, 0xFFFFFF);
-        }
-        
-        int screenWidth = mc.getWindow().getScaledWidth();
-        if (ticks.isEnabled()) {
-           String tpsInfo = "Tick-rate: " + TPSUtil.INSTANCE.getTPS();
-           int tpsInfoWidth = mc.textRenderer.getWidth(tpsInfo);
-           event.getContext().drawTextWithShadow(mc.textRenderer, tpsInfo, screenWidth - tpsInfoWidth - 2, 2, 0xFFFFFF);
         }
 
         if (fps.isEnabled()) {
             String fps = mc.fpsDebugString.split(" ")[0];
             int x = 2;
 
-            if (watermark.isEnabled()) x = (int) (watermarkText.getString().length() * 6.5);
+            if (watermark.isEnabled()) x = (watermarkText.getString().length() * 15);
 
-            event.getContext().drawTextWithShadow(mc.textRenderer, fps + " Frame-rate:", x, (int) 6.5, 0xFFFFFF);
+            event.getContext().drawTextWithShadow(mc.textRenderer, "(" + fps + " fps)", x, 2, 0xFFFFFF);
+        }
+
+        int screenWidth = mc.getWindow().getScaledWidth();
+        if (ticks.isEnabled()) {
+           String tpsInfo = "Ticks per sec: " + TPSUtil.INSTANCE.getTPS();
+           int tpsInfoWidth = mc.textRenderer.getWidth(tpsInfo);
+           event.getContext().drawTextWithShadow(mc.textRenderer, tpsInfo, screenWidth - tpsInfoWidth - 2, 2, 0xFFFFFF);
         }
 
         int y = 5;
 
         if (arraylist.isEnabled()) {
-            List<cafe.omada.client.module.Module> sortedModules = new ArrayList<>(Main.getInstance().getModuleManager().getEnabledModules());
-            sortedModules.sort(Comparator.comparingInt((cafe.omada.client.module.Module module) -> module.name.length()).reversed());
-            for (cafe.omada.client.module.Module module : sortedModules) {
-                if (module.name.equals("Disabler")) {
-                    Disabler disablerModule = (Disabler) module;
-                    event.getContext().drawTextWithShadow(mc.textRenderer, module.name + " ", 3, y += 10, 0xFFFFFF);
-                    event.getContext().drawTextWithShadow(mc.textRenderer, disablerModule.currentMode, 3 + mc.textRenderer.getWidth(module.name + " "), y, 0xFFFFFF);
-                } else if (module.name.equals("ClientSpoofer")) {
-                    ClientSpoofer clientSpoofer = (ClientSpoofer) module;
-                    event.getContext().drawTextWithShadow(mc.textRenderer, module.name + " ", 3, y += 10, 0xFFFFFF);
-                    event.getContext().drawTextWithShadow(mc.textRenderer, clientSpoofer.suffix, 3 + mc.textRenderer.getWidth(module.name + " "), y, 0xFFFFFF);
-                } else if (module.name.equals("VehicleOneHit")) {
-                    VehicleOneHit vehicleOneHit = (VehicleOneHit) module;
-                    event.getContext().drawTextWithShadow(mc.textRenderer, module.name + " ", 3, y += 10, 0xFFFFFF);
-                    event.getContext().drawTextWithShadow(mc.textRenderer, vehicleOneHit.suffix, 3 + mc.textRenderer.getWidth(module.name + " "), y, 0xFFFFFF);
-                } else if (module.name.equals("Integration")) {
-                    Integration integrationModule = (Integration) module;
-                    event.getContext().drawTextWithShadow(mc.textRenderer, module.name + " ", 3, y += 10, 0xB2FFA8);
-                    event.getContext().drawTextWithShadow(mc.textRenderer, " [", integrationModule.currentMode, 3 + mc.textRenderer.getWidth(module.name + "] "), y, 0xFFFFFF);
-                } else {
-                    event.getContext().drawTextWithShadow(mc.textRenderer, module.name, 3, y += 10, 0xFFFFFF);
-                }
-            }
-        }
-
-        Targethud th = (Targethud) ModuleManager.getModule("Targethud");
-        if (th.isEnabled() && Main.mc.world != null && Main.mc.player != null) {
-            if (mc.targetedEntity != null) {
-                String entityName;
-                if (mc.targetedEntity instanceof PlayerEntity) {
-                    entityName = mc.targetedEntity.getDisplayName().getString();
-                } else {
-                    entityName = mc.targetedEntity.getName().getString();
-                }
-
-                String entityHealth = "";
-                if (mc.targetedEntity instanceof LivingEntity) {
-                    entityHealth = " " + String.format("%.2f", ((LivingEntity) mc.targetedEntity).getHealth()) + " ❤";
-                }
-
-                String displayText = entityName + entityHealth;
-                int displayTextWidth = mc.textRenderer.getWidth(displayText);
-                int targethudX = (screenWidth - displayTextWidth) / 2;
-                int targethudY = mc.getWindow().getScaledHeight() / 2 - 30;
-
-                // Draw a semi-transparent black box
-                int boxColor = (int) (0.5 * 255) << 24; // 50% transparency
-                event.getContext().fill(targethudX - 3, targethudY - 3, targethudX + displayTextWidth + 3, targethudY + mc.textRenderer.fontHeight + 3, boxColor);
-
-                event.getContext().drawTextWithShadow(mc.textRenderer, displayText, targethudX, targethudY, 0xB2FFA8);
+            for (Module module : Main.getInstance().getModuleManager().getEnabledModules()) {
+                event.getContext().drawTextWithShadow(mc.textRenderer, ">" + module.name, 2, y += 10, 0xFFFFFF);
             }
         }
     }
 }
+
