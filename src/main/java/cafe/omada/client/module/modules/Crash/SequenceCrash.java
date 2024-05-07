@@ -17,10 +17,13 @@ import cafe.omada.client.setting.settings.BooleanSetting;
 import cafe.omada.client.setting.settings.NumberSetting;
 
 public class SequenceCrash {
-
-	public SequenceCrash() {
-        super("SequenceCrash", "Exploit for crashing servers using command completions.", GLFW.GLFW_KEY_UNKNOWN, Category.CRASH);
-        
+		
+		public SequenceCrash() {
+			super("SequenceCrash", "Exploit for crashing servers using command completions.", GLFW.GLFW_KEY_UNKNOWN, Category.CRASH);
+			this.addSettings(item);
+			this.addSettings(block);
+		}
+		
         @ClientSubscribe
         private void onTick(TickEvent.Post event) {
             switch (mode.get()) {
@@ -38,10 +41,4 @@ public class SequenceCrash {
                 }
             }
         }
-        	/**
-        public enum Modes 
-            Item, Block
-        **/
     }
-	
-}
