@@ -58,11 +58,39 @@ public class Hud extends Module {
            event.getContext().drawTextWithShadow(mc.textRenderer, tpsInfo, screenWidth - tpsInfoWidth - 2, 2, 0xFFFFFF);
         }
 
-        int y = 5;
-
         if (arraylist.isEnabled()) {
             for (Module module : Main.getInstance().getModuleManager().getEnabledModules()) {
                 event.getContext().drawTextWithShadow(mc.textRenderer, ">" + module.name, 2, y += 10, 0xFFFFFF);
+            }
+            
+        Targethud th = (Targethud) ModuleManager.getModule("Targethud");
+        if (th.isEnabled() && Main.mc.world != null && Main.mc.player != null) {
+            if (mc.targetedEntity != null) {
+                String entityName;
+                if (mc.targetedEntity instanceof PlayerEntity) {
+                    entityName = mc.targetedEntity.getDisplayName().getString();
+                } else {
+                    entityName = mc.targetedEntity.getName().getString();
+                }
+
+                String entityHealth = "";
+                if (mc.targetedEntity instanceof LivingEntity) {
+                    entityHealth = " " + String.format("%.2f", ((LivingEntity) mc.targetedEntity).getHealth()) + " ❤";
+                }
+
+                String displayText = entityName + entityHealth;
+                int displayTextWidth = mc.textRenderer.getWidth(displayText);
+                int targethudX = (screenWidth - displayTextWidth) / 2;
+                int targethudY = mc.getWindow().getScaledHeight() / 2 - 30;
+
+                // Draw a semi-transparent black box
+                int boxColor = (int) (0.5 * 255) << 24; // 50% transparency
+                event.getContext().fill(targethudX - 3, targethudY - 3, targethudX + displayTextWidth + 3, targethudY + mc.textRenderer.fontHeight + 3, boxColor);
+
+                event.getContext().drawTextWithShadow(mc.textRenderer, displayText, targethudX, targethudY, 0xB2FFA8);
+            }
+            
+        int y = 5;
             }
         }
     }
