@@ -57,7 +57,8 @@ public class Hud extends Module {
            int tpsInfoWidth = mc.textRenderer.getWidth(tpsInfo);
            event.getContext().drawTextWithShadow(mc.textRenderer, tpsInfo, screenWidth - tpsInfoWidth - 2, 2, 0xFFFFFF);
         }
-
+        int y = 5;
+        
         if (arraylist.isEnabled()) {
             for (Module module : Main.getInstance().getModuleManager().getEnabledModules()) {
                 event.getContext().drawTextWithShadow(mc.textRenderer, ">" + module.name, 2, y += 10, 0xFFFFFF);
