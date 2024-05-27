@@ -61,7 +61,7 @@ public class AirJump extends Module {
         }
         if (mc.world == null || mc.player == null) return;
 
-        if (maintainLevel.isEnabled() && mc.player.getBlockPos().getY() <= level) {
+        if (maintainLevel.isEnabled() & mc.player.getBlockPos().getY() <= level) {
             mc.player.jump();
         }
     }
