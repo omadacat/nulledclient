@@ -1,16 +1,20 @@
-/*
- * Copyright (c) 2024. Vili and contributors.
- * This source code is subject to the terms of the GNU General Public
- * License, version 3. If a copy of the GPL was not distributed with this
- *  file, You can obtain one at: https://www.gnu.org/licenses/gpl-3.0.txt
- */
-
 package cafe.omada.client.event.events;
 
-import cafe.omada.client.event.Event;
+public class TickEvent {
+    public static class Pre extends TickEvent {
+        private static final Pre INSTANCE = new Pre();
 
-public class TickEvent extends Event {
-    public TickEvent() {
+        public static Pre get() {
+            return INSTANCE;
+        }
+    }
+
+    public static class Post extends TickEvent {
+        private static final Post INSTANCE = new Post();
+
+        public static Post get() {
+            return INSTANCE;
+        }
     }
 
     /* Posted on ClientPlayerEntityMixin */
