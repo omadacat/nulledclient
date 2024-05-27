@@ -49,13 +49,30 @@ dependencies {
 }
 
 processResources {
-    inputs.property "version", project.version
+    inputs.property "version", getGitHash()
     filteringCharset "UTF-8"
 
     filesMatching("fabric.mod.json") {
-        expand "version": project.version
+        expand "version": getGitHash()
     }
 }
+
+
+String getGitHash() {
+	// git hash
+	def command = Runtime.getRuntime().exec("git rev-parse --short HEAD")
+	def result = command.waitFor()
+	if (result != 0) {
+		return "1.0"
+	}
+
+	String gitCommitHash = command.inputStream.text.trim()
+
+	println("getGitHash() : " + gitCommitHash)
+
+	return gitCommitHash
+}
+
 
 java {
 	// Loom will automatically attach sourcesJar to a RemapSourcesJar task and to the "build" task

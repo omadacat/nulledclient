@@ -24,7 +24,7 @@ import net.minecraft.client.MinecraftClient;
  */
 public class Main implements ModInitializer {
     public static final String MOD_NAME = "Nulled";
-    public static final String MOD_VERSION = MOD_META.getVersion().getFriendlyString();;
+    public static final String MOD_VERSION =  "${gitHash}";
     public static final MinecraftClient mc = MinecraftClient.getInstance();
     private static Main INSTANCE;
     private final EventBus EVENT_BUS = new EventBus();
@@ -49,7 +49,7 @@ public class Main implements ModInitializer {
      */
     @Override
     public void onInitialize() {
-        ClientLogger.logger.info(MOD_NAME + MOD_VERSION + " has initialized! (phase 1)");
+        ClientLogger.logger.info(MOD_NAME + "version:" + MOD_VERSION + " has initialized! (phase 1)");
         CONFIG_MANAGER.load();
         ClientLogger.logger.info("Loaded config!");
 
