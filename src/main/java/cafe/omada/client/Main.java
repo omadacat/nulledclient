@@ -15,6 +15,7 @@ import cafe.omada.client.setting.SettingManager;
 import cafe.omada.client.util.ClientLogger;
 import cafe.omada.client.util.TPSUtil;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.loader.api.metadata.ModMetadata;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.minecraft.client.MinecraftClient;
 
@@ -23,7 +24,7 @@ import net.minecraft.client.MinecraftClient;
  */
 public class Main implements ModInitializer {
     public static final String MOD_NAME = "Nulled";
-    public static final String MOD_VERSION = "0.1.100";
+    public static final String MOD_VERSION = MOD_META.getVersion().getFriendlyString();;
     public static final MinecraftClient mc = MinecraftClient.getInstance();
     private static Main INSTANCE;
     private final EventBus EVENT_BUS = new EventBus();
@@ -48,7 +49,7 @@ public class Main implements ModInitializer {
      */
     @Override
     public void onInitialize() {
-        ClientLogger.logger.info(MOD_NAME + " v" + MOD_VERSION + " has initialized! (phase 1)");
+        ClientLogger.logger.info(MOD_NAME + MOD_VERSION + " has initialized! (phase 1)");
         CONFIG_MANAGER.load();
         ClientLogger.logger.info("Loaded config!");
 
