@@ -12,12 +12,14 @@ import org.lwjgl.glfw.GLFW;
 
 public class AirJump extends Module {
     public final BooleanSetting maintainLevel = new BooleanSetting("maintainLevel", "Maintains your current Y level when holding the jump key.", true);
+    public final BooleanSetting printLevel = new BooleanSetting("PrintLevel", "tells you your current y-level.", true);
+
 
     private int level;
 
     public AirJump() {
         super("AirJump", "Lets you jump in the air.", GLFW.GLFW_KEY_UNKNOWN, Module.Category.MOVEMENT);
-        addSettings(maintainLevel);
+        addSettings(maintainLevel, printLevel);
     }
 
     @Override
@@ -25,7 +27,9 @@ public class AirJump extends Module {
         super.onEnable();
         assert mc.player != null;
         level = mc.player.getBlockPos().getY();
-        ClientLogger.info(String.valueOf(level));
+        if (printLevel.isEnabled()) {
+            ClientLogger.info("Current Y-level: " + level);
+        }
     }
 
     @Override
@@ -39,10 +43,14 @@ public class AirJump extends Module {
             assert mc.player != null;
             mc.player.jump();
             level = mc.player.getBlockPos().getY();
-            ClientLogger.info(String.valueOf(level));
+            if (printLevel.isEnabled()) {
+                ClientLogger.info("Current Y-level: " + level);
+            }
         } else if (InputUtil.isKeyPressed(Main.mc.getWindow().getHandle(), GLFW.GLFW_KEY_LEFT_SHIFT)) {
             level--;
-            ClientLogger.info(String.valueOf(level));
+            if (printLevel.isEnabled()) {
+                ClientLogger.info("Current Y-level: " + level);
+            }
         }
     }
 
@@ -53,7 +61,7 @@ public class AirJump extends Module {
         }
         if (mc.world == null || mc.player == null) return;
 
-        if (maintainLevel.isEnabled() & mc.player.getBlockPos().getY() <= level) {
+        if (maintainLevel.isEnabled() && mc.player.getBlockPos().getY() <= level) {
             mc.player.jump();
         }
     }

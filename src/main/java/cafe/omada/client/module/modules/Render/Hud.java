@@ -90,8 +90,7 @@ public class Hud extends Module {
 
                 event.getContext().drawTextWithShadow(mc.textRenderer, displayText, targethudX, targethudY, 0xB2FFA8);
             }
-            
-        int y = 5;
+          
             }
         }
     }

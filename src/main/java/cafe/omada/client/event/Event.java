@@ -14,5 +14,6 @@ public class Event extends ClientEvent {
     public MinecraftClient mc = MinecraftClient.getInstance();
 
     public Event() {
+    	
     }
 }

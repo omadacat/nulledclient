@@ -1,6 +1,8 @@
 package cafe.omada.client.event.events;
 
-public class TickEvent {
+import cafe.omada.client.event.Event;
+
+public class TickEvent extends Event {
     public static class Pre extends TickEvent {
         private static final Pre INSTANCE = new Pre();
 
