@@ -28,7 +28,7 @@ public class Hud extends Module {
     public final BooleanSetting fps = new BooleanSetting("FPS", "Renders the frames per second.", true);
 
     public Hud() {
-        super("Hud", "Renders the Haiku hud.", GLFW.GLFW_KEY_UNKNOWN, Category.RENDER);
+        super("Hud", "Renders the Nulled hud.", GLFW.GLFW_KEY_UNKNOWN, Category.RENDER);
         this.addSettings(watermark, watermarkText, arraylist, ticks, fps);
     }
 
