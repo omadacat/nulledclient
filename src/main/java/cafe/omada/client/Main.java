@@ -15,6 +15,7 @@ import cafe.omada.client.setting.SettingManager;
 import cafe.omada.client.util.ClientLogger;
 import cafe.omada.client.util.TPSUtil;
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.metadata.ModMetadata;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.minecraft.client.MinecraftClient;
@@ -23,8 +24,9 @@ import net.minecraft.client.MinecraftClient;
  * Main class for nulled.
  */
 public class Main implements ModInitializer {
+	public static ModMetadata MOD_META;
     public static final String MOD_NAME = "Nulled";
-    public static final String MOD_VERSION =  "${gitHash}";
+    public static String MOD_VERSION;
     public static final MinecraftClient mc = MinecraftClient.getInstance();
     private static Main INSTANCE;
     private final EventBus EVENT_BUS = new EventBus();
@@ -49,7 +51,9 @@ public class Main implements ModInitializer {
      */
     @Override
     public void onInitialize() {
-        ClientLogger.logger.info(MOD_NAME + "version:" + MOD_VERSION + " has initialized! (phase 1)");
+    	MOD_META = FabricLoader.getInstance().getModContainer("null").orElseThrow().getMetadata();
+        MOD_VERSION = MOD_META.getVersion().getFriendlyString(); 
+        ClientLogger.logger.info(MOD_NAME + "git:" + MOD_VERSION + " has initialized! (phase 1)");
         CONFIG_MANAGER.load();
         ClientLogger.logger.info("Loaded config!");
 
@@ -72,7 +76,7 @@ public class Main implements ModInitializer {
     public void postInitialize() {
         EVENT_BUS.register(TPSUtil.INSTANCE);
         ClientLogger.logger.info("Registered TickRateUtil!");
-        ClientLogger.logger.info(MOD_NAME + " v" + MOD_VERSION + " has initialized! (phase 2)");
+        ClientLogger.logger.info(MOD_NAME + " git: " + MOD_VERSION + " has initialized! (phase 2)");
     }
 
     /**

@@ -21,7 +21,7 @@ public class PacketSpammer extends Module {
 	public final BooleanSetting autodisable = new BooleanSetting("auto disable", "Disables module on kick.", true);
 	
 	public PacketSpammer() {
-		super("PacketSpamer", "NONFUNC: How many packets to send to the server per tick.", GLFW.GLFW_KEY_UNKNOWN, Category.MISC);
+		super("PacketSpamer", "NONFUNC: How many packets to send to the server per tick.", GLFW.GLFW_KEY_UNKNOWN, Category.CRASH);
 		this.addSettings(amount, autodisable);
 	}
 	/*

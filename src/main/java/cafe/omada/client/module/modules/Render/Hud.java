@@ -38,7 +38,7 @@ public class Hud extends Module {
         if (mc.getDebugHud().shouldShowDebugHud()) return;
 
         if (watermark.isEnabled()) {
-            event.getContext().drawTextWithShadow(mc.textRenderer, watermarkText.getString() == null ? Main.MOD_NAME : watermarkText.getString() + " " + Main.MOD_VERSION,
+            event.getContext().drawTextWithShadow(mc.textRenderer, watermarkText.getString() == null ? Main.MOD_NAME : watermarkText.getString() + " git-" + Main.MOD_VERSION,
                     2, 2, 0xFFFFFF);
         }
 
