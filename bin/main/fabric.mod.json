@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "null",
+  "version": "${version}",
+  "name": "Nulled",
+  "description": "Open source base client for the latest Fabric version.",
+  "authors": [
+    "Omada's NullCorp"
+  ],
+  "contact": {
+    "website": "https://omada.cafe",
+    "repo": "https://git.omada.cafe/nullcorp/client"
+  },
+  "license": "GPL-3.0",
+  "icon": "assets/null/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "main": [
+      "cafe.omada.client.Main"
+    ]
+  },
+  "mixins": [
+    "null.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.14.23",
+    "minecraft": ">=1.20"
+  }
+}
