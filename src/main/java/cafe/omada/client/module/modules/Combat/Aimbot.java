@@ -3,16 +3,70 @@ package cafe.omada.client.module.modules.Combat;
 import cafe.omada.client.module.Module;
 import cafe.omada.client.setting.settings.ModeSetting;
 import cafe.omada.client.setting.settings.NumberSetting;
+import cafe.omada.client.event.events.TickEvent;
 import org.lwjgl.glfw.GLFW;
+
+import net.minecraft.client.gui.screen.ingame.HandledScreen;
+import net.minecraft.entity.Entity;
+import net.minecraft.util.math.Vec3d;
 
 public class Aimbot extends Module {
 
-private final NumberSetting targetDistance = new NumberSetting("Distance", description, 10.0, 1.0, 50.0, 0);
-private final ModeSetting aimbotMode = new ModeSetting("Mode", "Smooth", "Snap", "Smooth");
+    private final NumberSetting range = new NumberSetting("Range", "Distance from Entity", 10.0, 1.0, 50.0, 0);
+    private final ModeSetting mode = new ModeSetting("Mode", "Smooth", "Snap", "Smooth");
+
+    private Entity target;
+    private float nextYaw;
+    private float nextPitch;
 
     public Aimbot() {
-        super("Aimbot", "(WIP) Locks onto Entities.", GLFW.GLFW_KEY_UNKNOWN, Module.Category.COMBAT);
-        this.addSettings(targetDistance, aimbotMode);
+        super("Aimbot", "Locks onto Entities.", GLFW.GLFW_KEY_UNKNOWN, Module.Category.COMBAT);
+        this.addSettings(range, mode);
+    }
+
+    public void onTick(TickEvent event) {
+        if (mc.currentScreen instanceof HandledScreen) return;
+        
+        target = findTarget();
+        if (target == null) return;
+
+        Vec3d targetPos = target.getPos().add(0, target.getEyeHeight(target.getPose()), 0);
+        Vec3d playerPos = mc.player.getEyePos();
+        
+        double diffX = targetPos.x - playerPos.x;
+        double diffY = targetPos.y - playerPos.y;
+        double diffZ = targetPos.z - playerPos.z;
+        
+        double distance = Math.sqrt(diffX * diffX + diffZ * diffZ);
+        
+        float yaw = (float) Math.toDegrees(Math.atan2(diffZ, diffX)) - 90F;
+        float pitch = (float) -Math.toDegrees(Math.atan2(diffY, distance));
+        
+        if (mode.getMode().equals("Smooth")) {
+            nextYaw = mc.player.getYaw() + (yaw - mc.player.getYaw()) / 5;
+            nextPitch = mc.player.getPitch() + (pitch - mc.player.getPitch()) / 5;
+        } else {
+            nextYaw = yaw;
+            nextPitch = pitch;
+        }
+        
+        mc.player.setYaw(nextYaw);
+        mc.player.setPitch(nextPitch);
+    }
+
+    private Entity findTarget() {
+        Entity closest = null;
+        double closestDistance = range.getValue();
+        for (Entity entity : mc.world.getEntities()) {
+            if (entity != mc.player && entity.isAlive()) {
+                double distance = mc.player.distanceTo(entity);
+                if (distance <= closestDistance) {
+                    closest = entity;
+                    closestDistance = distance;
+                }
+            }
+        }
+        return closest;
     }
 
     @Override
@@ -24,5 +78,4 @@ private final ModeSetting aimbotMode = new ModeSetting("Mode", "Smooth", "Snap",
     public void onDisable() {
         super.onDisable();
     }
-
 }

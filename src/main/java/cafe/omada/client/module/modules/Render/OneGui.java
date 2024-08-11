@@ -14,7 +14,7 @@ import org.lwjgl.glfw.GLFW;
 
 public class OneGui extends Module {
     public OneGui() {
-        super("OneGui", "One window, no tabs.", GLFW.GLFW_KEY_INSERT, Category.RENDER);
+        super("OneGui", "CS-like gui, One window, no tabs.", GLFW.GLFW_KEY_INSERT, Category.RENDER);
     }
 
     @Override
