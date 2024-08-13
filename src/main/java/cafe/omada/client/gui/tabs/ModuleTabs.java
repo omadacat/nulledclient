@@ -67,7 +67,7 @@ public class ModuleTabs {
 
             ImGui.begin(category.name(), ImGuiWindowFlags.NoResize);
             if (!categoryMap.get(category)) {
-                ImGui.setWindowSize(250 * ClientGui.guiWidth.get(), 300 * ClientGui.guiHeight.get());
+                ImGui.setWindowSize(250, 300);
                 categoryMap.put(category, true);
             }
 

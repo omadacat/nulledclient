@@ -15,21 +15,19 @@ public class MixinPlayerEntity {
 
     @Inject(method = "getDisplayName", at = @At("HEAD"), cancellable = true)
     public void getDisplayNameHook(CallbackInfoReturnable<Text> cir) {
-        // Ensure the main instance and module manager are properly retrieved
         Main mainInstance = Main.getInstance();
         if (mainInstance == null) {
-            return; // Early return if main instance is not available
+            return; 
         }
 
         ModuleManager moduleManager = mainInstance.getModuleManager();
         if (moduleManager == null) {
-            return; // Early return if module manager is not available
+            return; 
         }
 
-        // Retrieve the Media module and check if it is enabled
-        Media media = (Media) moduleManager.getModule("Media");
+
+        Media media = (Media) ModuleManager.getModule("Media");
         if (media != null && media.isEnabled() && media.nickProtect.isEnabled()) {
-            // Cancel the original method and provide a custom return value
             cir.setReturnValue(Text.of("Protected"));
         }
     }

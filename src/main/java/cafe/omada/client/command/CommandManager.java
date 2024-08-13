@@ -26,6 +26,7 @@ public class CommandManager {
         /* Add commands here */
         commands.add(new HelpCmd());
         commands.add(new ToggleCmd());
+        commands.add(new BindCmd());
     }
 
     /**

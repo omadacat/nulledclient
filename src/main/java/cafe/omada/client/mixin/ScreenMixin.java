@@ -29,4 +29,14 @@ public class ScreenMixin {
             ci.cancel();
         }
     }
+
+    @Inject(method = "applyBlur", at = @At("HEAD"), cancellable = true)
+    private void applyBlur(float delta, CallbackInfo ci) {
+        /**
+         * Cancel blur effect when in gui.
+         */
+        if (Haiku.mc.currentScreen instanceof HaikuGui || Haiku.mc.currentScreen instanceof HaikuOneGui) {
+            ci.cancel();
+        }
+    }
 }

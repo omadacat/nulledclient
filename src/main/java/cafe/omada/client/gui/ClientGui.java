@@ -31,8 +31,6 @@ import net.minecraft.text.Text;
  */
 public class ClientGui extends Screen {
     public static boolean isOpen = false;
-    public static final ImFloat guiHeight = new ImFloat(1.0f);
-    public static final ImFloat guiWidth = new ImFloat(1.0f);
     public static final ImBoolean showGizmo = new ImBoolean(false);
     private final ImGuiImplGlfw implGlfw = new ImGuiImplGlfw();
     private final ImGuiImplGl3 implGl3 = new ImGuiImplGl3();
@@ -44,6 +42,11 @@ public class ClientGui extends Screen {
         ImGui.createContext();
         implGlfw.init(windowHandle, true);
         implGl3.init();
+
+        // Settings
+        ImGui.getIO().addConfigFlags(ImGuiConfigFlags.NavEnableKeyboard);
+        ImGui.getIO().setConfigWindowsMoveFromTitleBarOnly(true);
+        ImGui.getStyle().setColor(ImGuiCol.TitleBgActive, 0, 0, 0, 255);
     }
 
     /**
@@ -68,14 +71,6 @@ public class ClientGui extends Screen {
         implGlfw.newFrame();
         ImGui.newFrame();
 
-        // Settings
-        // Add input typing
-        ImGui.getIO().addConfigFlags(ImGuiConfigFlags.NavEnableKeyboard);
-
-        // Styling
-        ImGui.getIO().setConfigWindowsMoveFromTitleBarOnly(true);
-        ImGui.getStyle().setColor(ImGuiCol.TitleBgActive, 0, 0, 0, 255);
-
         // Window
         if (ImGui.begin("Gui", ImGuiWindowFlags.NoResize)) {
             ImGui.setWindowSize(250, 120);
@@ -84,14 +79,10 @@ public class ClientGui extends Screen {
             ImGui.text(Main.MOD_NAME);
             ImGui.text("Minecraft " + SharedConstants.getGameVersion().getName());
             ImGui.text("Cmd prefix: " + Main.getInstance().getCommandManager().prefix);
-
-            // Sliders to scale the gui.
-            ImGui.sliderFloat("Gui Height", guiHeight.getData(), 0.5f, 2.0f);
-            ImGui.sliderFloat("Gui Width", guiWidth.getData(), 0.5f, 2.0f);
             ImGui.checkbox("Show Gizmo", showGizmo);
 
             // Set the gui scale.
-            ImGui.setWindowSize(250 * guiWidth.get(), 120 * guiHeight.get());
+            ImGui.setWindowSize(260, 120);
 
             // Render module tabs
             ModuleTabs.render();
