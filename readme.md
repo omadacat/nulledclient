@@ -19,5 +19,5 @@ Feel free to use this for your own client. Also feel free to make pull requests 
 > [This source code is under the GNU General Public License, version 3. + Omada Commons License (cc-by-nc-sa)](https://www.gnu.org/licenses/gpl-3.0.txt)
 ## Credits
 
-Haiku Client Base 
-ImGui
++ Haiku Client Base 
++ ImGui
