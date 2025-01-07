@@ -1,13 +1,4 @@
-# client
-
-## Setup
-
-- Make sure to have the latest Java version installed.
-- Clone the repository 
-- Run `gradlew genSources` then run `gradlew build`
-
-
-# Nulled
+# Nullified
 Open source client for the latest(ish) Fabric version.
 
 Gui uses [ImGui](https://github.com/SpaiR/imgui-java).
