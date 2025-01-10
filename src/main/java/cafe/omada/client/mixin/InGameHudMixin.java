@@ -11,6 +11,7 @@ import cafe.omada.client.Main;
 import cafe.omada.client.event.events.RenderInGameHudEvent;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.hud.InGameHud;
+import net.minecraft.client.render.RenderTickCounter;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
@@ -20,7 +21,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class InGameHudMixin {
 
     @Inject(method = "render", at = @At("RETURN"), cancellable = true)
-    private void render(DrawContext context, float tickDelta, CallbackInfo ci) {
+    private void render(DrawContext context, RenderTickCounter tickCounter, CallbackInfo ci) {
         RenderInGameHudEvent event = new RenderInGameHudEvent(context);
         Main.getInstance().getEventBus().post(event);
 

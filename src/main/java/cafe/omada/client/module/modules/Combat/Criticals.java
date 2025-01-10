@@ -29,15 +29,15 @@ public class Criticals extends Module {
 
     public static Entity getEntity(PlayerInteractEntityC2SPacket packet) {
         PacketByteBuf packetBuf = new PacketByteBuf(Unpooled.buffer());
-        packet.write(packetBuf);
-
+    //  packet.write(packetBuf);
+        
         assert mc.world != null;
         return mc.world.getEntityById(packetBuf.readVarInt());
     }
 
     public static InteractType getInteractType(PlayerInteractEntityC2SPacket packet) {
         PacketByteBuf packetBuf = new PacketByteBuf(Unpooled.buffer());
-        packet.write(packetBuf);
+    //  packet.write(packetBuf);
 
         packetBuf.readVarInt();
         return packetBuf.readEnumConstant(InteractType.class);

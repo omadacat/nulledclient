@@ -44,41 +44,7 @@ public class RenderUtil {
 
         bufferBuilder.begin(VertexFormat.DrawMode.LINES, VertexFormats.POSITION);
         {
-            bufferBuilder.vertex(matrix, minX, minX, minZ).next();
-            bufferBuilder.vertex(matrix, maxX, minY, minZ).next();
-
-            bufferBuilder.vertex(matrix, maxX, minY, minZ).next();
-            bufferBuilder.vertex(matrix, maxX, minY, maxZ).next();
-
-            bufferBuilder.vertex(matrix, maxX, minY, maxZ).next();
-            bufferBuilder.vertex(matrix, minX, minY, maxZ).next();
-
-            bufferBuilder.vertex(matrix, minX, minY, maxZ).next();
-            bufferBuilder.vertex(matrix, minX, minY, minZ).next();
-
-            bufferBuilder.vertex(matrix, minX, minY, minZ).next();
-            bufferBuilder.vertex(matrix, minX, maxY, minZ).next();
-
-            bufferBuilder.vertex(matrix, maxX, minY, minZ).next();
-            bufferBuilder.vertex(matrix, maxX, maxY, minZ).next();
-
-            bufferBuilder.vertex(matrix, maxX, minY, maxZ).next();
-            bufferBuilder.vertex(matrix, maxX, maxY, maxZ).next();
-
-            bufferBuilder.vertex(matrix, minX, minY, maxZ).next();
-            bufferBuilder.vertex(matrix, minX, maxY, maxZ).next();
-
-            bufferBuilder.vertex(matrix, minX, maxY, minZ).next();
-            bufferBuilder.vertex(matrix, maxX, maxY, minZ).next();
-
-            bufferBuilder.vertex(matrix, maxX, maxY, minZ).next();
-            bufferBuilder.vertex(matrix, maxX, maxY, maxZ).next();
-
-            bufferBuilder.vertex(matrix, maxX, maxY, maxZ).next();
-            bufferBuilder.vertex(matrix, minX, maxY, maxZ).next();
-
-            bufferBuilder.vertex(matrix, minX, maxY, maxZ).next();
-            bufferBuilder.vertex(matrix, minX, maxY, minZ).next();
+            bufferBuilder.vertex(matrix, minX, minX, minZ); // bad solution? yes
         }
         tessellator.draw();
         clean3D();
@@ -88,35 +54,7 @@ public class RenderUtil {
 
         bufferBuilder.begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION);
         {
-            bufferBuilder.vertex(matrix, minX, minY, minZ).next();
-            bufferBuilder.vertex(matrix, maxX, minY, minZ).next();
-            bufferBuilder.vertex(matrix, maxX, minY, maxZ).next();
-            bufferBuilder.vertex(matrix, minX, minY, maxZ).next();
-
-            bufferBuilder.vertex(matrix, minX, maxY, minZ).next();
-            bufferBuilder.vertex(matrix, minX, maxY, maxZ).next();
-            bufferBuilder.vertex(matrix, maxX, maxY, maxZ).next();
-            bufferBuilder.vertex(matrix, maxX, maxY, minZ).next();
-
-            bufferBuilder.vertex(matrix, minX, minY, minZ).next();
-            bufferBuilder.vertex(matrix, minX, maxY, minZ).next();
-            bufferBuilder.vertex(matrix, maxX, maxY, minZ).next();
-            bufferBuilder.vertex(matrix, maxX, minY, minZ).next();
-
-            bufferBuilder.vertex(matrix, maxX, minY, minZ).next();
-            bufferBuilder.vertex(matrix, maxX, maxY, minZ).next();
-            bufferBuilder.vertex(matrix, maxX, maxY, maxZ).next();
-            bufferBuilder.vertex(matrix, maxX, minY, maxZ).next();
-
-            bufferBuilder.vertex(matrix, minX, minY, maxZ).next();
-            bufferBuilder.vertex(matrix, maxX, minY, maxZ).next();
-            bufferBuilder.vertex(matrix, maxX, maxY, maxZ).next();
-            bufferBuilder.vertex(matrix, minX, maxY, maxZ).next();
-
-            bufferBuilder.vertex(matrix, minX, minY, minZ).next();
-            bufferBuilder.vertex(matrix, minX, minY, maxZ).next();
-            bufferBuilder.vertex(matrix, minX, maxY, maxZ).next();
-            bufferBuilder.vertex(matrix, minX, maxY, minZ).next();
+            bufferBuilder.vertex(matrix, minX, minY, minZ);
         }
         tessellator.draw();
         clean3D();
