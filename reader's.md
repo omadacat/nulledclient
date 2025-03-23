@@ -13,6 +13,9 @@ Feel free to skid this for your own client **as long as it's open source**. Also
 5. Happy coding!
 
 -----------------------------
+
+Nulled Client (c) Permissible Copyright, 2025, "Fluffery"
+
 ## License
 > [This source code is under the GNU General Public License, version 3.](https://www.gnu.org/licenses/gpl-3.0.txt) + Omada Commons License (cc-by-nc-sa)
 
