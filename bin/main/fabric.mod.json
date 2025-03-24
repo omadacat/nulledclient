@@ -2,14 +2,14 @@
   "schemaVersion": 1,
   "id": "null",
   "version": "${version}",
-  "name": "Nulled",
+  "name": "Null",
   "description": "Open source base client for the latest Fabric version.",
   "authors": [
-    "Omada's NullCorp"
+    "Omada's NullWorks"
   ],
   "contact": {
     "website": "https://omada.cafe",
-    "repo": "https://git.omada.cafe/nullcorp/client"
+    "repo": "https://git.omada.cafe/nullworks/client"
   },
   "license": "GPL-3.0",
   "icon": "assets/null/icon.png",

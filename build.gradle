@@ -3,8 +3,8 @@ plugins {
     id 'maven-publish'
 }
 
-sourceCompatibility = JavaVersion.VERSION_17
-targetCompatibility = JavaVersion.VERSION_17
+sourceCompatibility = JavaVersion.VERSION_21
+targetCompatibility = JavaVersion.VERSION_21
 version = project.mod_version
 group = project.maven_group
 
@@ -23,7 +23,7 @@ repositories {
 
 ext {
     lwjglVersion = '3.3.1'
-    imguiVersion = '1.86.11'
+    imguiVersion = '1.89.0'
 }
 
 dependencies {
@@ -63,13 +63,11 @@ String getGitHash() {
 	def command = Runtime.getRuntime().exec("git rev-parse --short HEAD")
 	def result = command.waitFor()
 	if (result != 0) {
-		return "1.0"
+		return "UNOFFICAL"
 	}
 
 	String gitCommitHash = command.inputStream.text.trim()
-
-	println("getGitHash() : " + gitCommitHash)
-
+	println("getGitHash : " + gitCommitHash)
 	return gitCommitHash
 }
 
@@ -89,12 +87,13 @@ jar {
 
 // configure the maven publication
 publishing {
-    publications {
-        mavenJava(MavenPublication) {
-            from components.java
-        }
-    }
-
+	publications {
+		create("mavenJava", MavenPublication) {
+			artifactId = project.archives_base_name
+			from components.java
+		}
+	}
+	
     // See https://docs.gradle.org/current/userguide/publishing_maven.html for information on how to set up publishing.
     repositories {
         // Add repositories to publish to here.
