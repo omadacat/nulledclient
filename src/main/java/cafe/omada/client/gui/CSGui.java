@@ -1,10 +1,3 @@
-/*
- * Copyright (c) 2024. Vili and contributors.
- * This source code is subject to the terms of the GNU General Public
- * License, version 3. If a copy of the GPL was not distributed with this
- *  file, You can obtain one at: https://www.gnu.org/licenses/gpl-3.0.txt
- */
-
 package cafe.omada.client.gui;
 
 import cafe.omada.client.Main;
@@ -31,8 +24,8 @@ import org.lwjgl.glfw.GLFW;
 import java.util.HashMap;
 
 /**
- * Haiku's other click gui.
- * One window, no tabs.
+ * Null's other click gui.
+ * One window, no tabs. Just like CS cheats
  */
 public class CSGui extends Screen {
     public static boolean isOpen = false;

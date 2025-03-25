@@ -30,7 +30,7 @@ public class RenderEvent extends Event {
      *
      * @return matrix4f
      */
-    public Matrix4f getMatrix4f() {
+    public MatrixStack getMatrix4f() {
         return matrix4f;
     }
 

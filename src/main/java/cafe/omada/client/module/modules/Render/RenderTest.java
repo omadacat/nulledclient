@@ -1,10 +1,3 @@
-/*
- * Copyright (c) 2024. Vili and contributors.
- * This source code is subject to the terms of the GNU General Public
- * License, version 3. If a copy of the GPL was not distributed with this
- *  file, You can obtain one at: https://www.gnu.org/licenses/gpl-3.0.txt
- */
-
 package cafe.omada.client.module.modules.Render;
 
 import cafe.omada.client.event.events.RenderEvent;
@@ -51,11 +44,9 @@ public class RenderTest extends Module {
         if (mc.world == null || mc.player == null) return;
 
         if (box3D.isEnabled()) {
-            RenderUtil.draw3DBox(event.getMatrixStack(), RenderUtil.smoothen(mc.player, mc.player.getBoundingBox()), new Color(255, 0, 0, 255));
-        } else if (boxOutline.isEnabled()) {
-            RenderUtil.drawOutlineBox(event.getMatrixStack(), RenderUtil.smoothen(mc.player, mc.player.getBoundingBox()), new Color(255, 0, 0, 255));
+            RenderUtil.draw3DBox(event.getMatrix4f(), RenderUtil.smoothen(mc.player, mc.player.getBoundingBox()), new Color(255, 0, 0, 125));
         } else if (outline2D.isEnabled()) {
-            RenderUtil.draw2DOutline(event.getMatrixStack(), mc.player, new Color(255, 0, 0, 255));
+            RenderUtil.draw2DOutline(event.getMatrix4f(), mc.player, new Color(255, 0, 0, 255));
         } else if (line.isEnabled()) {
             Camera camera = mc.gameRenderer.getCamera();
             for (Entity entity : mc.world.getEntities()) {
@@ -64,7 +55,7 @@ public class RenderTest extends Module {
                             .rotateX(-(float) Math.toRadians(camera.getPitch()))
                             .rotateY(-(float) Math.toRadians(camera.getYaw()));
                     Vec3d end = RenderUtil.smoothen(entity).add(0, entity.getStandingEyeHeight(), 0);
-                    RenderUtil.draw3DLineFromPlayer(event.getMatrixStack(), start, end, new Color(255, 0, 0, 255));
+                    RenderUtil.draw3DLineFromPlayer(event.getMatrix4f(), start, end, new Color(255, 0, 0, 255));
                 }
             }
         }

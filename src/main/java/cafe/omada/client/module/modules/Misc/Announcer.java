@@ -6,7 +6,7 @@ import org.lwjgl.glfw.GLFW;
 public class Announcer extends Module {
 
     public Announcer() {
-        super("PacketLogger", "Logs the Packets", GLFW.GLFW_KEY_UNKNOWN, Module.Category.MISC);
+        super("Announcer", "Announce what you're doing", GLFW.GLFW_KEY_UNKNOWN, Module.Category.MISC);
     }
 
 }

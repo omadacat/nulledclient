@@ -1,10 +1,3 @@
-/*
- * Copyright (c) 2024. Vili and contributors.
- * This source code is subject to the terms of the GNU General Public
- * License, version 3. If a copy of the GPL was not distributed with this
- *  file, You can obtain one at: https://www.gnu.org/licenses/gpl-3.0.txt
- */
-
 package cafe.omada.client.gui;
 
 import cafe.omada.client.Main;
@@ -26,7 +19,7 @@ import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.text.Text;
 
 /**
- * Haiku's click gui.
+ * Null's click gui.
  * Uses ImGui, because its based.
  */
 public class ClientGui extends Screen {

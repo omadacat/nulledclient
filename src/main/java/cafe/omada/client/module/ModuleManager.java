@@ -78,11 +78,11 @@ public class ModuleManager {
         //modules.add(new NoFall());
         modules.add(new NoSlowDown());
         modules.add(new Step());
-        modules.add(new AnimalFeeder());
+        //modules.add(new AnimalFeeder());
         modules.add(new AntiAFK());
         //modules.add(new AntiFire());
         modules.add(new AntiLevitation());
-        modules.add(new AutoFish());
+        //modules.add(new Fish());
         //modules.add(new AutoSneak());
         //modules.add(new AutoTool());
         //modules.add(new AutoWalk());

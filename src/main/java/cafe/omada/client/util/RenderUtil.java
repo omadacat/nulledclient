@@ -23,20 +23,20 @@ public class RenderUtil {
     /**
      * Draws a 3D box
      *
-     * @param matrixStack the matrix stack
+     * @param matrix4f the matrix stack
      * @param box         the box to draw
      * @param color       the color of the box
      */
-    public static void draw3DBox(MatrixStack matrixStack, Box box, Color color) {
+    public static void draw3DBox(Matrix4f matrix4f, Box box, Color color) {
         float minX = (float) (box.minX - mc.getEntityRenderDispatcher().camera.getPos().getX());
         float minY = (float) (box.minY - mc.getEntityRenderDispatcher().camera.getPos().getY());
         float minZ = (float) (box.minZ - mc.getEntityRenderDispatcher().camera.getPos().getZ());
         float maxX = (float) (box.maxX - mc.getEntityRenderDispatcher().camera.getPos().getX());
         float maxY = (float) (box.maxY - mc.getEntityRenderDispatcher().camera.getPos().getY());
         float maxZ = (float) (box.maxZ - mc.getEntityRenderDispatcher().camera.getPos().getZ());
-        Matrix4f matrix = matrixStack.peek().getPositionMatrix();
+        Matrix4f matrix = matrix4f.peek().getPositionMatrix();
         Tessellator tessellator = Tessellator.getInstance();
-        BufferBuilder bufferBuilder = tessellator.getBuffer();
+        BufferBuilder bufferBuilder = tessellator.begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
 
         setup3D();
         RenderSystem.setShader(GameRenderer::getPositionProgram);
