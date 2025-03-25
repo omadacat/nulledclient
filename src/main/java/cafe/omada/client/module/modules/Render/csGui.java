@@ -5,8 +5,8 @@ import cafe.omada.client.gui.CSGui;
 import cafe.omada.client.module.Module;
 import org.lwjgl.glfw.GLFW;
 
-public class OneGui extends Module {
-    public CSGui() {
+public class csGui extends Module {
+    public csGui() {
         super("CSGui", "CS-like gui, One window, no tabs.", GLFW.GLFW_KEY_INSERT, Category.RENDER);
     }
 
