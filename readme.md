@@ -1,4 +1,4 @@
-# Nullified
+# Nulled
 Open source client for the latest(ish) Fabric version.
 
 Gui uses [ImGui](https://github.com/SpaiR/imgui-java).
