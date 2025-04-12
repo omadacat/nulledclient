@@ -1,4 +1,4 @@
-package cafe.omada.client.module.modules.Player;
+package cafe.omada.client.module.modules.Auto;
 
 import cafe.omada.client.module.Module;
 import org.lwjgl.glfw.GLFW;

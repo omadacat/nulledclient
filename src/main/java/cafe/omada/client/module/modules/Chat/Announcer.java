@@ -1,0 +1,12 @@
+package cafe.omada.client.module.modules.Chat;
+
+import cafe.omada.client.module.Module;
+import org.lwjgl.glfw.GLFW;
+
+public class Announcer extends Module {
+
+    public Announcer() {
+        super("Announcer", "Announce what you're doing", GLFW.GLFW_KEY_UNKNOWN, Module.Category.MISC);
+    }
+
+}

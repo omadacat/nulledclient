@@ -7,6 +7,7 @@ import cafe.omada.client.setting.Setting;
 import cafe.omada.client.setting.settings.*;
 import cafe.omada.client.util.ClientLogger;
 import imgui.ImGui;
+import imgui.ImGuiStyle;
 import imgui.flag.*;
 import imgui.gl3.ImGuiImplGl3;
 import imgui.glfw.ImGuiImplGlfw;

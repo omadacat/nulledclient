@@ -1,22 +1,16 @@
-/*
- * Copyright (c) 2024. Vili and contributors.
- * This source code is subject to the terms of the GNU General Public
- * License, version 3. If a copy of the GPL was not distributed with this
- *  file, You can obtain one at: https://www.gnu.org/licenses/gpl-3.0.txt
- */
-
 package cafe.omada.client.module;
 
 import cafe.omada.client.Main;
 import cafe.omada.client.event.events.KeyEvent;
 import cafe.omada.client.eventbus.ClientSubscribe;
+import cafe.omada.client.module.modules.Auto.*;
+import cafe.omada.client.module.modules.Chat.*;
 import cafe.omada.client.module.modules.Combat.*;
-import cafe.omada.client.module.modules.Crash.*;
-import cafe.omada.client.module.modules.Exploits.*;
 import cafe.omada.client.module.modules.Misc.*;
 import cafe.omada.client.module.modules.Player.*;
 import cafe.omada.client.module.modules.Movement.*;
 import cafe.omada.client.module.modules.Render.*;
+import cafe.omada.client.module.modules.World.*;
 import net.minecraft.client.util.InputUtil;
 import org.lwjgl.glfw.GLFW;
 
@@ -33,7 +27,7 @@ public class ModuleManager {
         modules.add(new Fly());
         modules.add(new Gui());
         modules.add(new Hud());
-        modules.add(new OneGui());
+        modules.add(new csGui());
         modules.add(new RenderTest());
         modules.add(new Sprint());
         modules.add(new TranslationSignExploit());
@@ -59,14 +53,14 @@ public class ModuleManager {
         modules.add(new Luck());
         modules.add(new RenderDistance());
         modules.add(new Velocity());
-        modules.add(new PacketLogger());
-        modules.add(new Announcer());
+        //modules.add(new PacketLogger());
+        //modules.add(new Announcer());
         modules.add(new AntiHeldItemChange());
         modules.add(new AntiSoundLag());
-        modules.add(new AntiSpam());
+        //modules.add(new AntiSpam());
         //modules.add(new DetectGhostBlock());
         //modules.add(new ExtraTab());
-        modules.add(new Greeter());
+        //modules.add(new Greeter());
         //modules.add(new NoHandshakeClose());
         //modules.add(new BHop());
         modules.add(new Blink());
@@ -79,9 +73,9 @@ public class ModuleManager {
         modules.add(new NoSlowDown());
         modules.add(new Step());
         //modules.add(new AnimalFeeder());
-        modules.add(new AntiAFK());
+        //modules.add(new AntiAFK());
         //modules.add(new AntiFire());
-        modules.add(new AntiLevitation());
+        //modules.add(new AntiLevitation());
         //modules.add(new Fish());
         //modules.add(new AutoSneak());
         //modules.add(new AutoTool());
