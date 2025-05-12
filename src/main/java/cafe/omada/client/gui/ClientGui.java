@@ -114,8 +114,8 @@ public class ClientGui extends Screen {
     public void close() {
         ClientGui.isOpen = false;
         mc.setScreen(null);
-        implGl3.dispose();
-        implGlfw.dispose();
+        implGl3.shutdown();
+        implGlfw.shutdown();
         super.close();
     }
 }

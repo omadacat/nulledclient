@@ -1,6 +1,7 @@
 package cafe.omada.client.gui.tabs;
 
 import imgui.ImGui;
+import imgui.ImVec2;
 import imgui.extension.imguizmo.ImGuizmo;
 import imgui.extension.imguizmo.flag.Mode;
 import imgui.extension.imguizmo.flag.Operation;
@@ -204,7 +205,7 @@ public class GizmoTab {
         float[] cameraProjection = perspective(27, aspect, 0.1f, 100f);
 
         ImGuizmo.setOrthographic(false);
-        ImGuizmo.setEnabled(true);
+        ImGuizmo.enable(true);
         ImGuizmo.setDrawList();
 
         float windowWidth = ImGui.getWindowWidth();
@@ -212,26 +213,29 @@ public class GizmoTab {
         ImGuizmo.setRect(ImGui.getWindowPosX(), ImGui.getWindowPosY(), windowWidth, windowHeight);
 
         ImGuizmo.drawGrid(INPUT_CAMERA_VIEW, cameraProjection, IDENTITY_MATRIX, 100);
-        ImGuizmo.setId(0);
+        ImGuizmo.setID(0);
         ImGuizmo.drawCubes(INPUT_CAMERA_VIEW, cameraProjection, OBJECT_MATRICES[0]);
 
         if (USE_SNAP.get() && BOUNDING_SIZE.get() && boundSizingSnap) {
-            ImGuizmo.manipulate(INPUT_CAMERA_VIEW, cameraProjection, OBJECT_MATRICES[0], currentGizmoOperation, currentMode, INPUT_SNAP_VALUE, INPUT_BOUNDS, INPUT_BOUNDS_SNAP);
+            ImGuizmo.manipulate(INPUT_CAMERA_VIEW, cameraProjection, currentMode, currentGizmoOperation, OBJECT_MATRICES[0], INPUT_SNAP_VALUE, INPUT_BOUNDS, INPUT_BOUNDS_SNAP);
         } else if (USE_SNAP.get() && BOUNDING_SIZE.get()) {
-            ImGuizmo.manipulate(INPUT_CAMERA_VIEW, cameraProjection, OBJECT_MATRICES[0], currentGizmoOperation, currentMode, INPUT_SNAP_VALUE, INPUT_BOUNDS);
+            ImGuizmo.manipulate(INPUT_CAMERA_VIEW, cameraProjection, currentMode, currentGizmoOperation, OBJECT_MATRICES[0], INPUT_SNAP_VALUE, INPUT_BOUNDS);
         } else if (BOUNDING_SIZE.get() && boundSizingSnap) {
-            ImGuizmo.manipulate(INPUT_CAMERA_VIEW, cameraProjection, OBJECT_MATRICES[0], currentGizmoOperation, currentMode, EMPTY, INPUT_BOUNDS, INPUT_BOUNDS_SNAP);
+            ImGuizmo.manipulate(INPUT_CAMERA_VIEW, cameraProjection, currentMode, currentGizmoOperation, OBJECT_MATRICES[0], EMPTY, INPUT_BOUNDS, INPUT_BOUNDS_SNAP);
         } else if (BOUNDING_SIZE.get()) {
-            ImGuizmo.manipulate(INPUT_CAMERA_VIEW, cameraProjection, OBJECT_MATRICES[0], currentGizmoOperation, currentMode, EMPTY, INPUT_BOUNDS);
+            ImGuizmo.manipulate(INPUT_CAMERA_VIEW, cameraProjection, currentMode, currentGizmoOperation, OBJECT_MATRICES[0], EMPTY, INPUT_BOUNDS);
         } else if (USE_SNAP.get()) {
-            ImGuizmo.manipulate(INPUT_CAMERA_VIEW, cameraProjection, OBJECT_MATRICES[0], currentGizmoOperation, currentMode, INPUT_SNAP_VALUE);
+            ImGuizmo.manipulate(INPUT_CAMERA_VIEW, cameraProjection, currentMode, currentGizmoOperation, OBJECT_MATRICES[0], INPUT_SNAP_VALUE);
         } else {
-            ImGuizmo.manipulate(INPUT_CAMERA_VIEW, cameraProjection, OBJECT_MATRICES[0], currentGizmoOperation, currentMode);
+            ImGuizmo.manipulate(INPUT_CAMERA_VIEW, cameraProjection, currentMode, currentGizmoOperation, OBJECT_MATRICES[0]);
         }
 
         float viewManipulateRight = ImGui.getWindowPosX() + windowWidth;
         float viewManipulateTop = ImGui.getWindowPosY();
-        ImGuizmo.viewManipulate(INPUT_CAMERA_VIEW, CAM_DISTANCE, new float[]{viewManipulateRight - 128, viewManipulateTop}, VIEW_MANIPULATE_SIZE, 0x10101010);
+        ImVec2 anything = new ImVec2(viewManipulateRight - 128, viewManipulateRight);
+        ImVec2 anything2 = new ImVec2(VIEW_MANIPULATE_SIZE[0], VIEW_MANIPULATE_SIZE[1]);
+
+        ImGuizmo.viewManipulate(INPUT_CAMERA_VIEW, CAM_DISTANCE, anything, anything2, 0x10101010);
 
         ImGui.endChild();
         ImGui.end();

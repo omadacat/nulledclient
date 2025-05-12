@@ -70,7 +70,6 @@ public class CSGui extends Screen {
     public void render(DrawContext context, int mouseX, int mouseY, float delta) {
         // Setup
         implGlfw.newFrame();
-        ImGui.newFrame();
 
         // Settings
         ImGui.getIO().addConfigFlags(ImGuiConfigFlags.NavEnableKeyboard);
@@ -332,8 +331,8 @@ public class CSGui extends Screen {
     public void close() {
         CSGui.isOpen = false;
         mc.setScreen(null);
-        implGl3.dispose();
-        implGlfw.dispose();
+        implGl3.shutdown();
+        implGlfw.shutdown();
         super.close();
     }
 }

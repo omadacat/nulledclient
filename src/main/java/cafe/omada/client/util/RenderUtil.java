@@ -34,7 +34,7 @@ public class RenderUtil {
         float maxX = (float) (box.maxX - mc.getEntityRenderDispatcher().camera.getPos().getX());
         float maxY = (float) (box.maxY - mc.getEntityRenderDispatcher().camera.getPos().getY());
         float maxZ = (float) (box.maxZ - mc.getEntityRenderDispatcher().camera.getPos().getZ());
-        Matrix4f matrix = matrix4f.peek().getPositionMatrix();
+
         Tessellator tessellator = Tessellator.getInstance();
         BufferBuilder bufferBuilder = tessellator.begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION_TEXTURE_COLOR);
 
@@ -42,21 +42,23 @@ public class RenderUtil {
         RenderSystem.setShader(GameRenderer::getPositionProgram);
         RenderSystem.setShaderColor(color.getRed() / 255F, color.getGreen() / 255F, color.getBlue() / 255F, color.getAlpha() / 255F);
 
-        bufferBuilder.begin(VertexFormat.DrawMode.LINES, VertexFormats.POSITION);
+        tessellator.begin(VertexFormat.DrawMode.LINES, VertexFormats.POSITION);
         {
-            bufferBuilder.vertex(matrix, minX, minX, minZ); // bad solution? yes
+            bufferBuilder.vertex(matrix4f, minX, minX, minZ); // bad solution? yes
         }
-        tessellator.draw();
+
+        BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
         clean3D();
 
         setup3D();
         RenderSystem.setShaderColor(color.getRed() / 255F, color.getGreen() / 255F, color.getBlue() / 255F, color.getAlpha() / 255F);
 
-        bufferBuilder.begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION);
+        tessellator.begin(VertexFormat.DrawMode.QUADS, VertexFormats.POSITION);
+
         {
-            bufferBuilder.vertex(matrix, minX, minY, minZ);
+            bufferBuilder.vertex(matrix4f, minX, minY, minZ);
         }
-        tessellator.draw();
+        BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
         clean3D();
     }
 
@@ -76,18 +78,18 @@ public class RenderUtil {
         float maxZ = (float) (box.maxZ - mc.getEntityRenderDispatcher().camera.getPos().getZ());
 
         Tessellator tessellator = Tessellator.getInstance();
-        BufferBuilder bufferBuilder = tessellator.getBuffer();
+        BufferBuilder bufferBuilder = tessellator.begin(VertexFormat.DrawMode.LINES, VertexFormats.LINES);
         setup3D();
 
         RenderSystem.setShaderColor(color.getRed() / 255F, color.getGreen() / 255F, color.getBlue() / 255F, color.getAlpha() / 255F);
         RenderSystem.setShader(GameRenderer::getRenderTypeLinesProgram);
         RenderSystem.defaultBlendFunc();
 
-        bufferBuilder.begin(VertexFormat.DrawMode.LINES, VertexFormats.LINES);
+
 
         WorldRenderer.drawBox(stack, bufferBuilder, minX, minY, minZ, maxX, maxY, maxZ, color.getRed() / 255F, color.getGreen() / 255F, color.getBlue() / 255F, color.getAlpha() / 255F);
 
-        tessellator.draw();
+        BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
         clean3D();
     }
 
@@ -99,7 +101,7 @@ public class RenderUtil {
      * @param entity      the entity to outline
      * @param color       the color of the outline
      */
-    public static void draw2DOutline(MatrixStack matrixStack, Entity entity, Color color) {
+    public static void draw2DOutline(Matrix4f matrixStack, Entity entity, Color color) {
         Camera c = mc.gameRenderer.getCamera();
         Vec3d camPos = c.getPos();
         Vec3d start = entity.getPos().subtract(camPos);
@@ -112,17 +114,14 @@ public class RenderUtil {
         float sin = (float) (Math.sin(r) * (entity.getWidth() / 1.5));
         float cos = (float) (Math.cos(r) * (entity.getWidth() / 1.5));
 
-        // push the matrix onto the stack
-        matrixStack.push();
 
-        // get the position matrix from the matrix stack
-        Matrix4f matrix = matrixStack.peek().getPositionMatrix();
 
         // get the tessellator instance
         Tessellator tessellator = Tessellator.getInstance();
 
         // get the buffer builder from the tessellator
-        BufferBuilder bufferBuilder = tessellator.getBuffer();
+        BufferBuilder bufferBuilder = tessellator.begin(VertexFormat.DrawMode.DEBUG_LINES,
+                VertexFormats.POSITION_COLOR);
 
         // set the shader to use for drawing the outline
         RenderSystem.setShader(GameRenderer::getPositionColorProgram);
@@ -140,40 +139,39 @@ public class RenderUtil {
         RenderSystem.enableBlend();
 
         // begin drawing lines with the buffer builder
-        bufferBuilder.begin(VertexFormat.DrawMode.DEBUG_LINES,
-                VertexFormats.POSITION_COLOR);
+
 
         // draw the outline as a series of connected lines
-        bufferBuilder.vertex(matrix, x + sin, y, z + cos)
+        bufferBuilder.vertex(matrixStack, x + sin, y, z + cos)
                 .color(color.getRed() / 255F, color.getGreen() / 255F, color.getBlue() / 255F, color.getAlpha() / 255F)
-                .next();
-        bufferBuilder.vertex(matrix, x - sin, y, z - cos)
+        ;
+        bufferBuilder.vertex(matrixStack, x - sin, y, z - cos)
                 .color(color.getRed() / 255F, color.getGreen() / 255F, color.getBlue() / 255F, color.getAlpha() / 255F)
-                .next();
-        bufferBuilder.vertex(matrix, x - sin, y, z - cos)
+        ;
+        bufferBuilder.vertex(matrixStack, x - sin, y, z - cos)
                 .color(color.getRed() / 255F, color.getGreen() / 255F, color.getBlue() / 255F, color.getAlpha() / 255F)
-                .next();
-        bufferBuilder.vertex(matrix, x - sin, y + entity.getHeight(), z - cos)
+        ;
+        bufferBuilder.vertex(matrixStack, x - sin, y + entity.getHeight(), z - cos)
                 .color(color.getRed() / 255F, color.getGreen() / 255F, color.getBlue() / 255F, color.getAlpha() / 255F)
-                .next();
-        bufferBuilder.vertex(matrix, x - sin, y + entity.getHeight(), z - cos)
+        ;
+        bufferBuilder.vertex(matrixStack, x - sin, y + entity.getHeight(), z - cos)
                 .color(color.getRed() / 255F, color.getGreen() / 255F, color.getBlue() / 255F, color.getAlpha() / 255F)
-                .next();
-        bufferBuilder.vertex(matrix, x + sin, y + entity.getHeight(), z + cos)
+        ;
+        bufferBuilder.vertex(matrixStack, x + sin, y + entity.getHeight(), z + cos)
                 .color(color.getRed() / 255F, color.getGreen() / 255F, color.getBlue() / 255F, color.getAlpha() / 255F)
-                .next();
-        bufferBuilder.vertex(matrix, x + sin, y + entity.getHeight(), z + cos)
+        ;
+        bufferBuilder.vertex(matrixStack, x + sin, y + entity.getHeight(), z + cos)
                 .color(color.getRed() / 255F, color.getGreen() / 255F, color.getBlue() / 255F, color.getAlpha() / 255F)
-                .next();
-        bufferBuilder.vertex(matrix, x + sin, y, z + cos)
+        ;
+        bufferBuilder.vertex(matrixStack, x + sin, y, z + cos)
                 .color(color.getRed() / 255F, color.getGreen() / 255F, color.getBlue() / 255F, color.getAlpha() / 255F)
-                .next();
-        bufferBuilder.vertex(matrix, x + sin, y, z + cos)
+        ;
+        bufferBuilder.vertex(matrixStack, x + sin, y, z + cos)
                 .color(color.getRed() / 255F, color.getGreen() / 255F, color.getBlue() / 255F, color.getAlpha() / 255F)
-                .next();
+        ;
 
         // end the line drawing
-        tessellator.draw();
+        BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
 
         // disable depth testing and set the depth function to less than or equal
         GL11.glDepthFunc(GL11.GL_LEQUAL);
@@ -182,7 +180,7 @@ public class RenderUtil {
         RenderSystem.disableBlend();
 
         // pop the matrix from the stack
-        matrixStack.pop();
+
     }
 
     /**
@@ -193,7 +191,7 @@ public class RenderUtil {
      * @param end         the end point of the line
      * @param color       the color of the line
      */
-    public static void draw3DLineFromPlayer(MatrixStack matrixStack, Vec3d start, Vec3d end, Color color) {
+    public static void draw3DLineFromPlayer(Matrix4f matrixStack, Vec3d start, Vec3d end, Color color) {
         Camera camera = mc.gameRenderer.getCamera();
         float startX = (float) start.x;
         float startY = (float) start.y;
@@ -202,20 +200,19 @@ public class RenderUtil {
         float endY = (float) (end.y - camera.getPos().y);
         float endZ = (float) (end.z - camera.getPos().z);
 
-        Matrix4f matrix = matrixStack.peek().getPositionMatrix();
+
         Tessellator tessellator = Tessellator.getInstance();
-        BufferBuilder bufferBuilder = tessellator.getBuffer();
+        BufferBuilder bufferBuilder = tessellator.begin(VertexFormat.DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
 
         setup3D();
         RenderSystem.setShader(GameRenderer::getPositionProgram);
         RenderSystem.setShaderColor(color.getRed(), color.getGreen(), color.getBlue(), color.getAlpha());
 
-        bufferBuilder.begin(VertexFormat.DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
         {
-            bufferBuilder.vertex(matrix, startX, startY, startZ).color(color.getRed() / 255F, color.getGreen() / 255F, color.getBlue() / 255F, color.getAlpha() / 255F).next();
-            bufferBuilder.vertex(matrix, endX, endY, endZ).color(color.getRed() / 255F, color.getGreen() / 255F, color.getBlue() / 255F, color.getAlpha() / 255F).next();
+            bufferBuilder.vertex(matrixStack, startX, startY, startZ).color(color.getRed() / 255F, color.getGreen() / 255F, color.getBlue() / 255F, color.getAlpha() / 255F);
+            bufferBuilder.vertex(matrixStack, endX, endY, endZ).color(color.getRed() / 255F, color.getGreen() / 255F, color.getBlue() / 255F, color.getAlpha() / 255F);
         }
-        tessellator.draw();
+        BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
         clean3D();
     }
 
@@ -238,18 +235,21 @@ public class RenderUtil {
 
         Matrix4f matrix = matrixStack.peek().getPositionMatrix();
         Tessellator tessellator = Tessellator.getInstance();
-        BufferBuilder bufferBuilder = tessellator.getBuffer();
+        BufferBuilder bufferBuilder = tessellator.begin(VertexFormat.DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+
 
         setup3D();
         RenderSystem.setShader(GameRenderer::getPositionProgram);
         RenderSystem.setShaderColor(color.getRed() / 255F, color.getGreen() / 255F, color.getBlue() / 255F, color.getAlpha() / 255F);
 
-        bufferBuilder.begin(VertexFormat.DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
+        tessellator.begin(VertexFormat.DrawMode.DEBUG_LINES, VertexFormats.POSITION_COLOR);
         {
-            bufferBuilder.vertex(matrix, startX, startY, startZ).color(color.getRed() / 255F, color.getGreen() / 255F, color.getBlue() / 255F, color.getAlpha() / 255F).next();
-            bufferBuilder.vertex(matrix, endX, endY, endZ).color(color.getRed() / 255F, color.getGreen() / 255F, color.getBlue() / 255F, color.getAlpha() / 255F).next();
+            bufferBuilder.vertex(matrix, startX, startY, startZ).color(color.getRed() / 255F, color.getGreen() / 255F, color.getBlue() / 255F, color.getAlpha() / 255F);
+            bufferBuilder.vertex(matrix, endX, endY, endZ).color(color.getRed() / 255F, color.getGreen() / 255F, color.getBlue() / 255F, color.getAlpha() / 255F);
         }
-        tessellator.draw();
+
+        BufferRenderer.drawWithGlobalProgram(bufferBuilder.end());
+
         clean3D();
     }
 
@@ -264,21 +264,22 @@ public class RenderUtil {
      */
     public static void drawRect(float x, float y, float w, float h, Color color) {
         Tessellator tessellator = Tessellator.getInstance();
-        BufferBuilder bufferbuilder = tessellator.getBuffer();
+        BufferBuilder bufferbuilder = tessellator.begin(VertexFormat.DrawMode.TRIANGLE_FAN, VertexFormats.POSITION_COLOR);
 
         setup3D();
         RenderSystem.setShader(GameRenderer::getPositionProgram);
         RenderSystem.setShaderColor(color.getRed() / 255F, color.getGreen() / 255F, color.getBlue() / 255F, color.getAlpha() / 255F);
         RenderSystem.defaultBlendFunc();
 
-        bufferbuilder.begin(VertexFormat.DrawMode.TRIANGLE_FAN, VertexFormats.POSITION_COLOR);
         {
-            bufferbuilder.vertex(x, h, 0.0D).color(color.getRed() / 255F, color.getGreen() / 255F, color.getBlue() / 255F, color.getAlpha() / 255F).next();
-            bufferbuilder.vertex(w, h, 0.0D).color(color.getRed() / 255F, color.getGreen() / 255F, color.getBlue() / 255F, color.getAlpha() / 255F).next();
-            bufferbuilder.vertex(w, y, 0.0D).color(color.getRed() / 255F, color.getGreen() / 255F, color.getBlue() / 255F, color.getAlpha() / 255F).next();
-            bufferbuilder.vertex(x, y, 0.0D).color(color.getRed() / 255F, color.getGreen() / 255F, color.getBlue() / 255F, color.getAlpha() / 255F).next();
+            bufferbuilder.vertex(x, h, 0.0F).color(color.getRed() / 255F, color.getGreen() / 255F, color.getBlue() / 255F, color.getAlpha() / 255F);
+            bufferbuilder.vertex(w, h, 0.0F).color(color.getRed() / 255F, color.getGreen() / 255F, color.getBlue() / 255F, color.getAlpha() / 255F);
+            bufferbuilder.vertex(w, y, 0.0F).color(color.getRed() / 255F, color.getGreen() / 255F, color.getBlue() / 255F, color.getAlpha() / 255F);
+            bufferbuilder.vertex(x, y, 0.0F).color(color.getRed() / 255F, color.getGreen() / 255F, color.getBlue() / 255F, color.getAlpha() / 255F);
         }
-        tessellator.draw();
+
+        BufferRenderer.drawWithGlobalProgram(bufferbuilder.end());
+
         clean3D();
     }
 
@@ -290,7 +291,7 @@ public class RenderUtil {
      */
     public static Vec3d getInterpolationOffset(Entity e) {
         if (MinecraftClient.getInstance().isPaused()) return Vec3d.ZERO;
-        double tickDelta = MinecraftClient.getInstance().getTickDelta();
+        double tickDelta = MinecraftClient.getInstance().getRenderTickCounter().getTickDelta(true);
         return new Vec3d(e.getX() - MathHelper.lerp(tickDelta, e.lastRenderX, e.getX()), e.getY() - MathHelper.lerp(tickDelta, e.lastRenderY, e.getY()), e.getZ() - MathHelper.lerp(tickDelta, e.lastRenderZ, e.getZ()));
     }
 

@@ -7,6 +7,7 @@ import cafe.omada.client.setting.settings.BooleanSetting;
 import cafe.omada.client.util.ClientLogger;
 import cafe.omada.client.util.RenderUtil;
 import net.minecraft.client.render.Camera;
+import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.passive.AnimalEntity;
 import net.minecraft.util.math.Vec3d;
